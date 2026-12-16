@@ -3,136 +3,175 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Linking Section — Line-Wise Production Planner</title>
+  <title>Linking Production Planning Board — Standard IE Edition</title>
   <style>
     :root {
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --border: #d0d7de;
-      --text: #111827;
-      --muted: #4b5563;
-      --primary: #0f62fe;
-      --primary-dark: #0043ce;
-      --booked: #374151;
-      --split-bg: #fffbeb;
-      --split-border: #f59e0b;
-      --holiday: #fee2e2;
-      --holiday-text: #991b1b;
+      --bg: #f1f5f9;
+      --white: #ffffff;
+      --border: #cbd5e1;
+      --grid-line: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
       --success: #059669;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --holiday-bg: #fef2f2;
+      --holiday-text: #b91c1c;
     }
 
-    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Inter, Roboto, Arial, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); font-size: 13px; }
 
-    /* Top Header */
-    .topbar {
-      background: #ffffff;
+    /* Header */
+    .header {
+      background: var(--white);
       border-bottom: 2px solid var(--primary);
-      padding: 12px 20px;
+      padding: 14px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-    }
-    .topbar h1 { margin: 0; font-size: 18px; color: var(--primary-dark); font-weight: 800; letter-spacing: 0.3px; }
-    .topbar .sub { font-size: 12px; color: var(--muted); font-weight: 600; }
-
-    /* KPI Summary Strip */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 12px;
-      padding: 14px 20px 0 20px;
     }
-    .kpi-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: 6px;
-      padding: 10px 14px;
-    }
-    .kpi-title { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-    .kpi-value { font-size: 18px; font-weight: 800; margin-top: 3px; color: var(--text); }
-    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .header-title h1 { margin: 0; font-size: 19px; font-weight: 800; color: #0f172a; }
+    .header-title p { margin: 2px 0 0 0; font-size: 12px; color: var(--muted); font-weight: 500; }
 
-    /* Main Layout */
-    .main {
-      display: grid;
-      grid-template-columns: 330px 1fr;
-      gap: 16px;
-      padding: 14px 20px 24px 20px;
-    }
-    @media (max-width: 960px) {
-      .main { grid-template-columns: 1fr; }
-    }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px;
-    }
-    .panel h2 {
-      margin: 0 0 12px 0;
-      font-size: 14px;
-      font-weight: 800;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
-      color: #1f2937;
-    }
-
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .form-group { display: flex; flex-direction: column; margin-bottom: 10px; }
-    .form-group label { font-size: 11px; font-weight: 700; color: #374151; margin-bottom: 4px; }
-    .form-group input, .form-group select {
-      padding: 7px 9px;
-      border: 1px solid #9ca3af;
-      border-radius: 5px;
-      font-size: 13px;
-      font-weight: 600;
-      background: #ffffff;
-      color: #111827;
-    }
-    .form-group input:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
-
-    .line-box {
-      border: 1px solid var(--border);
-      background: #f9fafb;
-      border-radius: 6px;
-      padding: 10px;
-      margin-bottom: 10px;
-    }
-    .line-box-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 800;
-      margin-bottom: 8px;
-      color: var(--primary-dark);
-    }
-
+    /* Buttons */
     .btn {
-      padding: 8px 12px;
-      border: none;
-      border-radius: 5px;
+      padding: 8px 14px;
+      border-radius: 6px;
       font-weight: 700;
       font-size: 12px;
       cursor: pointer;
+      border: 1px solid transparent;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 6px;
+      transition: 0.15s;
     }
-    .btn-primary { background: var(--primary); color: #fff; width: 100%; font-size: 13px; padding: 10px; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-outline { background: #fff; color: #111827; border: 1px solid #9ca3af; }
-    .btn-outline:hover { background: #f3f4f6; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
     .btn-success { background: var(--success); color: #fff; }
-    .btn-danger { background: #dc2626; color: #fff; padding: 3px 7px; font-size: 11px; }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-danger-sm { background: #fee2e2; color: #b91c1c; padding: 4px 8px; font-size: 11px; border-radius: 4px; }
+    .btn-danger-sm:hover { background: #fecaca; }
 
-    /* Tabs & Toolbar */
-    .toolbar {
+    /* Container */
+    .container { max-width: 1500px; margin: 0 auto; padding: 16px 24px; }
+
+    /* KPI Cards */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .kpi-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .kpi-val { font-size: 20px; font-weight: 800; margin-top: 4px; color: var(--text); }
+    .kpi-note { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Top Control Bar (Easy 2-Card Setup) */
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 1024px) { .setup-grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--grid-line);
+    }
+    .card-header h2 { margin: 0; font-size: 14px; font-weight: 800; color: #1e293b; }
+
+    /* Easy Horizontal Form */
+    .quick-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+    .field { display: flex; flex-direction: column; }
+    .field label { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: #fff;
+    }
+    .field input:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
+
+    /* Order Queue List */
+    .order-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .order-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .order-chip button {
+      background: rgba(255,255,255,0.25);
+      border: none;
+      color: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 800;
+      padding: 2px 6px;
+    }
+    .order-chip button:hover { background: rgba(255,255,255,0.45); }
+
+    /* Compact Line Table */
+    .mini-table { width: 100%; border-collapse: collapse; }
+    .mini-table th {
+      text-align: left;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .mini-table td { padding: 5px 6px; border-bottom: 1px solid var(--grid-line); }
+    .mini-table input {
+      width: 100%;
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    /* Standard Planning Board */
+    .board-toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -140,596 +179,601 @@
       gap: 10px;
       margin-bottom: 12px;
     }
-    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-    .tab {
-      padding: 7px 12px;
+    .tab-group { display: flex; gap: 6px; }
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 6px;
       border: 1px solid var(--border);
-      background: #f9fafb;
-      border-radius: 5px;
+      background: #f8fafc;
       font-weight: 700;
+      font-size: 12px;
       cursor: pointer;
     }
-    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
 
-    /* Matrix Table */
-    .table-wrap {
+    .legend { display: flex; gap: 14px; font-size: 12px; font-weight: 600; color: var(--muted); flex-wrap: wrap; }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 12px; height: 12px; border-radius: 3px; }
+
+    .matrix-scroll {
       overflow-x: auto;
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
       background: #fff;
     }
-    table { border-collapse: collapse; width: 100%; min-width: 900px; }
-    th, td {
-      border: 1px solid #d1d5db;
-      padding: 6px 8px;
+    .plan-table { border-collapse: collapse; width: 100%; min-width: 950px; }
+    .plan-table th, .plan-table td {
+      border: 1px solid var(--grid-line);
       text-align: center;
       vertical-align: middle;
+      padding: 0;
     }
-    th {
+    .plan-table th {
       background: #1e293b;
-      color: #ffffff;
+      color: #fff;
+      padding: 8px 6px;
       font-size: 11px;
       font-weight: 700;
-      position: sticky;
-      top: 0;
-      z-index: 2;
+      min-width: 68px;
     }
-    .sticky-col {
+    .plan-table th.sticky-left, .plan-table td.sticky-left {
       position: sticky;
       left: 0;
-      background: #f8fafc;
-      font-weight: 800;
-      text-align: left;
-      min-width: 135px;
       z-index: 3;
-      border-right: 2px solid #94a3b8;
+      min-width: 150px;
+      text-align: left;
+      padding: 8px 12px;
+      border-right: 2px solid var(--border);
     }
-    th.sticky-col { background: #0f172a; color: #fff; z-index: 4; }
+    .plan-table th.sticky-left { background: #0f172a; z-index: 4; }
+    .plan-table td.sticky-left { background: #f8fafc; font-weight: 800; }
 
-    /* Cell Styles */
-    .cell-booked { background: #e5e7eb; color: #1f2937; font-weight: 700; font-size: 11px; }
-    .cell-new { background: #dbeafe; color: #1e3a8a; font-weight: 800; }
-    .cell-new small { display: block; font-weight: 600; font-size: 10px; color: #1d4ed8; }
-    .cell-split { background: var(--split-bg); padding: 0; }
-    .split-top {
-      background: #e5e7eb;
-      color: #374151;
+    /* Clean Gantt Cell Blocks */
+    .gantt-cell { height: 52px; position: relative; font-size: 11px; }
+    .bar-full {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      font-weight: 700;
+      padding: 2px 4px;
+    }
+    .bar-full span { font-size: 10px; opacity: 0.9; font-weight: 600; }
+
+    /* Clean Split Changeover Bar */
+    .bar-split {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .split-part {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
       font-size: 10px;
       font-weight: 700;
-      padding: 3px 4px;
-      border-bottom: 1px dashed var(--split-border);
+      padding: 0 4px;
     }
-    .split-bottom {
-      background: #fef3c7;
-      color: #92400e;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px;
-    }
-    .cell-holiday { background: var(--holiday); color: var(--holiday-text); font-weight: 700; font-size: 11px; }
-    .cell-free { color: #9ca3af; font-size: 11px; }
+    .split-divider { height: 2px; background: #ffffff; }
 
-    .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; font-size: 11px; font-weight: 700; }
-    .legend span { display: inline-flex; align-items: center; gap: 5px; }
-    .box-dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid #9ca3af; }
+    .cell-off { background: var(--holiday-bg); color: var(--holiday-text); font-weight: 700; font-size: 11px; }
+    .cell-open { color: #94a3b8; font-size: 11px; }
+
+    /* Daily Sheet Table */
+    .report-table { width: 100%; border-collapse: collapse; }
+    .report-table th { background: #1e293b; color: #fff; padding: 9px 10px; font-size: 12px; text-align: center; border: 1px solid #334155; }
+    .report-table td { padding: 8px 10px; border: 1px solid var(--grid-line); text-align: center; font-size: 12px; }
+    .report-table tr:nth-child(even) { background: #f8fafc; }
 
     @media print {
       .no-print { display: none !important; }
-      .main { grid-template-columns: 1fr; padding: 0; }
-      .panel { border: none; padding: 0; }
-      body { background: #fff; }
+      .container { padding: 0; max-width: 100%; }
+      .card { border: none; box-shadow: none; padding: 0; }
     }
   </style>
 </head>
 <body>
 
-  <div class="topbar">
-    <div>
-      <h1>LINKING SECTION — AUTO PRODUCTION PLANNER</h1>
-      <div class="sub">Multi-Line Auto Gap-Filling • Same-Day Changeover Split • Learning Curve & Holiday Skip</div>
+  <div class="header">
+    <div class="header-title">
+      <h1>LINKING PRODUCTION PLANNING BOARD</h1>
+      <p>Standard Multi-Style Auto Scheduler • Automatic Gap Filling & Same-Day Changeover</p>
     </div>
-    <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
-      <button class="btn btn-outline" onclick="loadChangeoverPreset()">⚡ Reset 50K Demo</button>
-      <button class="btn btn-success" onclick="exportCSV()">📥 Export Excel (CSV)</button>
-      <button class="btn btn-outline" onclick="window.print()">🖨️ Print A4 Sheet</button>
-    </div>
-  </div>
-
-  <!-- KPI Summary -->
-  <div class="kpi-grid">
-    <div class="kpi-card">
-      <div class="kpi-title">Style & Order Qty</div>
-      <div class="kpi-value" id="kpiOrder">50,000 pcs</div>
-      <div class="kpi-sub" id="kpiStyle">Style: LNK-2026-A</div>
-    </div>
-    <div class="kpi-card" style="border-left-color:#059669;">
-      <div class="kpi-title">Total Planned Output</div>
-      <div class="kpi-value" id="kpiPlanned">0 pcs</div>
-      <div class="kpi-sub" id="kpiStatus">Calculating...</div>
-    </div>
-    <div class="kpi-card" style="border-left-color:#d97706;">
-      <div class="kpi-title">Completion Time</div>
-      <div class="kpi-value" id="kpiDays">0 Days</div>
-      <div class="kpi-sub" id="kpiEndDate">End Date: -</div>
-    </div>
-    <div class="kpi-card" style="border-left-color:#7c3aed;">
-      <div class="kpi-title">SMV & Working Hours</div>
-      <div class="kpi-value" id="kpiSmv">8.00 min</div>
-      <div class="kpi-sub" id="kpiHours">10 Hrs/Day (600 min)</div>
+    <div class="header-actions no-print">
+      <button class="btn btn-outline" onclick="loadDemoScenario()">🔄 Load 50K + Changeover Demo</button>
+      <button class="btn btn-success" onclick="exportExcel()">📥 Export Excel (CSV)</button>
+      <button class="btn btn-outline" onclick="window.print()">🖨️ Print Plan</button>
     </div>
   </div>
 
-  <div class="main">
-    <!-- Left Control Panel -->
-    <div class="panel no-print">
-      <h2>1. Order & Linking Parameters</h2>
-      <div class="form-grid">
-        <div class="form-group">
-          <label>Style Number</label>
-          <input type="text" id="styleName" value="LNK-2026-A" />
-        </div>
-        <div class="form-group">
-          <label>Order Qty (Pcs)</label>
-          <input type="number" id="orderQty" value="50000" min="1" />
-        </div>
+  <div class="container">
+    <!-- KPI Summary -->
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-label">Active Styles in Queue</div>
+        <div class="kpi-val" id="kpiStyles">0 Styles</div>
+        <div class="kpi-note" id="kpiTotalOrder">Total Order: 0 pcs</div>
       </div>
-
-      <div class="form-grid">
-        <div class="form-group">
-          <label>Linking SMV (Min)</label>
-          <input type="number" id="smv" value="8.0" step="0.1" min="0.1" />
-        </div>
-        <div class="form-group">
-          <label>Allocated Window (Days)</label>
-          <input type="number" id="totalDays" value="30" min="1" max="90" />
-        </div>
+      <div class="kpi">
+        <div class="kpi-label">Total Planned Output</div>
+        <div class="kpi-val" style="color:var(--success);" id="kpiPlanned">0 pcs</div>
+        <div class="kpi-note" id="kpiUnplanned">Unallocated: 0 pcs</div>
       </div>
-
-      <div class="form-grid">
-        <div class="form-group">
-          <label>Start Date</label>
-          <input type="date" id="startDate" />
-        </div>
-        <div class="form-group">
-          <label>Work Hours / Day</label>
-          <input type="number" id="workHours" value="10" step="0.5" min="1" />
-        </div>
+      <div class="kpi">
+        <div class="kpi-label">Daily Floor Capacity</div>
+        <div class="kpi-val" id="kpiCap">0 pcs/day</div>
+        <div class="kpi-note" id="kpiLinesInfo">0 Lines Active</div>
       </div>
-
-      <div class="form-grid">
-        <div class="form-group">
-          <label>Changeover Loss (Min)</label>
-          <input type="number" id="changeoverLoss" value="30" min="0" />
-        </div>
-        <div class="form-group">
-          <label>Skip Fridays?</label>
-          <select id="skipFriday">
-            <option value="yes" selected>Yes (Auto Skip Friday)</option>
-            <option value="no">No (7 Days Work)</option>
-          </select>
-        </div>
+      <div class="kpi">
+        <div class="kpi-label">Board Horizon</div>
+        <div class="kpi-val" id="kpiHorizon">30 Days</div>
+        <div class="kpi-note" id="kpiFinish">Est. Finish: -</div>
       </div>
-
-      <div class="form-group">
-        <label>Learning Curve Eff % (Day 1, Day 2, Day 3+)</label>
-        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
-          <input type="number" id="eff1" value="65" title="Day 1 Eff %" />
-          <input type="number" id="eff2" value="70" title="Day 2 Eff %" />
-          <input type="number" id="eff3" value="75" title="Day 3+ Target Eff %" />
-        </div>
-      </div>
-
-      <div style="display:flex; justify-content:space-between; align-items:center; margin:14px 0 8px 0;">
-        <h2 style="margin:0; border:none; padding:0;">2. Linking Lines & Prior Bookings</h2>
-        <button class="btn btn-outline" onclick="addLine()" style="padding:4px 8px; font-size:11px;">+ Add Line</button>
-      </div>
-
-      <div id="linesContainer"></div>
-
-      <button class="btn btn-primary" onclick="generatePlan()">🚀 Auto-Generate Linking Plan</button>
     </div>
 
-    <!-- Right Output Board -->
-    <div class="panel">
-      <div class="toolbar no-print">
-        <div class="tabs">
-          <button class="tab active" id="tabMatrix" onclick="switchTab('matrix')">📊 Line-Wise Visual Matrix</button>
-          <button class="tab" id="tabDaily" onclick="switchTab('daily')">📋 Date-Wise Floor Sheet</button>
-          <button class="tab" id="tabSummary" onclick="switchTab('summary')">📑 Line Summary</button>
+    <!-- Step 1 & Step 2 Easy Setup -->
+    <div class="setup-grid no-print">
+      <!-- Left: Add Style Easily -->
+      <div class="card">
+        <div class="card-header">
+          <h2>STEP 1: Add Style / Order to Auto-Plan</h2>
+          <span style="font-size:11px; color:var(--muted); font-weight:600;">অর্ডার যোগ করলেই অটোমেটিক ফাঁকা লাইন ও চেঞ্জওভারে বসে যাবে</span>
         </div>
-        <div class="legend">
-          <span><i class="box-dot" style="background:#e5e7eb;"></i> Prior Booked</span>
-          <span><i class="box-dot" style="background:#fef3c7; border-color:#f59e0b;"></i> Same-Day Changeover Split</span>
-          <span><i class="box-dot" style="background:#dbeafe; border-color:#3b82f6;"></i> New Style Plan</span>
-          <span><i class="box-dot" style="background:#fee2e2; border-color:#ef4444;"></i> Friday / Holiday</span>
+
+        <div class="quick-form">
+          <div class="field">
+            <label>Style Name</label>
+            <input type="text" id="inStyle" placeholder="e.g. Style-B" value="Style-B (New)" />
+          </div>
+          <div class="field">
+            <label>Order Qty (Pcs)</label>
+            <input type="number" id="inQty" value="50000" min="1" />
+          </div>
+          <div class="field">
+            <label>Linking SMV</label>
+            <input type="number" id="inSmv" value="8.0" step="0.1" min="0.1" />
+          </div>
+          <div class="field">
+            <label>Target Eff (%)</label>
+            <input type="number" id="inEff" value="75" min="10" max="100" />
+          </div>
+          <div class="field">
+            <label>Earliest Start Day</label>
+            <input type="number" id="inStartDay" value="1" min="1" max="60" title="Day 1 = Board Start Date" />
+          </div>
+          <div class="field">
+            <button class="btn btn-primary" style="height:35px; justify-content:center;" onclick="addOrder()">+ Add to Plan</button>
+          </div>
+        </div>
+
+        <!-- Active Orders Queue -->
+        <div style="margin-top:14px;">
+          <div style="font-size:11px; font-weight:700; color:var(--muted);">PLANNED ORDERS QUEUE (PRIORITY ORDER):</div>
+          <div class="order-tags" id="orderList"></div>
         </div>
       </div>
 
-      <div id="viewMatrix" class="table-wrap"></div>
-      <div id="viewDaily" class="table-wrap" style="display:none;"></div>
-      <div id="viewSummary" class="table-wrap" style="display:none;"></div>
+      <!-- Right: Line & Shift Settings -->
+      <div class="card">
+        <div class="card-header">
+          <h2>STEP 2: Linking Lines & Floor Rules</h2>
+          <button class="btn btn-outline" style="padding:4px 10px; font-size:11px;" onclick="addLine()">+ Add Line</button>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:8px; margin-bottom:10px;">
+          <div class="field">
+            <label>Board Start</label>
+            <input type="date" id="boardStart" onchange="recalculateAll()" />
+          </div>
+          <div class="field">
+            <label>Work Hrs/Day</label>
+            <input type="number" id="workHrs" value="10" step="0.5" onchange="recalculateAll()" />
+          </div>
+          <div class="field">
+            <label>Changeover Loss</label>
+            <select id="coLoss" onchange="recalculateAll()">
+              <option value="0">0 Min</option>
+              <option value="30" selected>30 Min</option>
+              <option value="60">60 Min</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Friday Off</label>
+            <select id="friOff" onchange="recalculateAll()">
+              <option value="yes" selected>Yes</option>
+              <option value="no">No</option>
+            </select>
+          </div>
+        </div>
+
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th>Line Name</th>
+              <th style="width:90px;">Manpower</th>
+              <th style="width:110px;">Daily Cap (8 SMV)</th>
+              <th style="width:40px;"></th>
+            </tr>
+          </thead>
+          <tbody id="lineTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Main Visual Planning Board -->
+    <div class="card">
+      <div class="board-toolbar no-print">
+        <div class="tab-group">
+          <button class="tab-btn active" id="btnGantt" onclick="setView('gantt')">📊 Visual Gantt Board</button>
+          <button class="tab-btn" id="btnFloor" onclick="setView('floor')">📋 Date-Wise Floor Target Sheet</button>
+        </div>
+
+        <div class="legend" id="legendBox"></div>
+      </div>
+
+      <div id="ganttView" class="matrix-scroll"></div>
+      <div id="floorView" class="matrix-scroll" style="display:none;"></div>
     </div>
   </div>
 
   <script>
-    let lines = [];
-    let generatedSchedule = [];
-    let dateColumns = [];
+    const PALETTE = ['#2563eb', '#059669', '#d97706', '#7c3aed', '#db2777', '#0891b2', '#4f46e5'];
 
-    function initDefaultDate() {
+    let lines = [];
+    let orders = [];
+    let dates = [];
+    let schedule = []; // [lineIdx][dayIdx] = array of segments { orderId, style, pcs, color, isSplit }
+
+    function init() {
       const today = new Date();
-      document.getElementById('startDate').value = today.toISOString().split('T')[0];
+      document.getElementById('boardStart').value = today.toISOString().split('T')[0];
+      loadDemoScenario();
     }
 
-    function loadChangeoverPreset() {
-      document.getElementById('styleName').value = 'LNK-2026-A';
-      document.getElementById('orderQty').value = 50000;
-      document.getElementById('smv').value = 8.0;
-      document.getElementById('totalDays').value = 30;
-      document.getElementById('workHours').value = 10;
-      document.getElementById('changeoverLoss').value = 30;
-      document.getElementById('eff1').value = 75;
-      document.getElementById('eff2').value = 75;
-      document.getElementById('eff3').value = 75;
-
+    function loadDemoScenario() {
       lines = [
-        {
-          id: 1,
-          name: 'Linking Line 01',
-          mp: 25,
-          bookedDays: 0,
-          partialDayPcs: 0,
-          prevStyle: 'Prev-Style-X'
-        },
-        {
-          id: 2,
-          name: 'Linking Line 02',
-          mp: 25,
-          bookedDays: 14,       // First 14 working days 100% booked
-          partialDayPcs: 500,   // Day 15 has 500 pcs booked, remaining capacity free!
-          prevStyle: 'Prev-Style-X'
-        }
+        { id: 1, name: 'Linking Line 01', mp: 25 },
+        { id: 2, name: 'Linking Line 02', mp: 25 }
       ];
-      renderLinesUI();
-      generatePlan();
+
+      // Pre-booked Style-A takes 14.33 days on Line 02 (21,500 pcs @ 1,500/day -> 14 days * 1500 + 500 pcs on Day 15)
+      // New Style-B (50,000 pcs) starts Day 1 -> fills Line 01, plus automatically takes the remaining capacity on Day 15 of Line 02 (Changeover Split) and Day 16+!
+      orders = [
+        { id: 101, style: 'Style-A (Running)', qty: 21500, smv: 8.0, eff: 80, startDay: 1, preferredLine: 2, color: '#475569' },
+        { id: 102, style: 'Style-B (50K Order)', qty: 50000, smv: 8.0, eff: 75, startDay: 1, preferredLine: null, color: '#2563eb' }
+      ];
+
+      renderLines();
+      renderOrders();
+      recalculateAll();
     }
 
     function addLine() {
-      const nextNum = lines.length + 1;
-      lines.push({
-        id: Date.now(),
-        name: `Linking Line ${String(nextNum).padStart(2, '0')}`,
-        mp: 25,
-        bookedDays: 0,
-        partialDayPcs: 0,
-        prevStyle: 'Prev-Style'
-      });
-      renderLinesUI();
-      generatePlan();
+      const num = lines.length + 1;
+      lines.push({ id: Date.now(), name: `Linking Line ${String(num).padStart(2, '0')}`, mp: 25 });
+      renderLines();
+      recalculateAll();
     }
 
-    function removeLine(index) {
+    function removeLine(idx) {
       if (lines.length <= 1) return alert('কমপক্ষে ১টি লাইন থাকতে হবে।');
-      lines.splice(index, 1);
-      renderLinesUI();
-      generatePlan();
+      lines.splice(idx, 1);
+      renderLines();
+      recalculateAll();
     }
 
-    function updateLineField(index, field, value) {
-      lines[index][field] = field === 'name' || field === 'prevStyle' ? value : Number(value);
+    function updateLine(idx, key, val) {
+      lines[idx][key] = key === 'name' ? val : Math.max(1, Number(val));
+      renderLines();
+      recalculateAll();
     }
 
-    function renderLinesUI() {
-      const container = document.getElementById('linesContainer');
-      container.innerHTML = '';
-      lines.forEach((line, idx) => {
-        const div = document.createElement('div');
-        div.className = 'line-box';
-        div.innerHTML = `
-          <div class="line-box-header">
-            <input type="text" value="${line.name}" onchange="updateLineField(${idx}, 'name', this.value)"
-              style="font-weight:800; border:1px solid #cbd5e1; border-radius:4px; padding:3px 6px; width:150px;" />
-            <button class="btn btn-danger" onclick="removeLine(${idx})">✕</button>
-          </div>
-          <div class="form-grid" style="margin-bottom:0;">
-            <div class="form-group" style="margin-bottom:6px;">
-              <label>Manpower (Operators)</label>
-              <input type="number" value="${line.mp}" min="1" onchange="updateLineField(${idx}, 'mp', this.value)" />
-            </div>
-            <div class="form-group" style="margin-bottom:6px;">
-              <label>Full Booked Workdays</label>
-              <input type="number" value="${line.bookedDays}" min="0" onchange="updateLineField(${idx}, 'bookedDays', this.value)" />
-            </div>
-          </div>
-          <div class="form-grid" style="margin-bottom:0;">
-            <div class="form-group" style="margin-bottom:0;">
-              <label>Next Day Partial Booked Pcs</label>
-              <input type="number" value="${line.partialDayPcs}" min="0" onchange="updateLineField(${idx}, 'partialDayPcs', this.value)" />
-            </div>
-            <div class="form-group" style="margin-bottom:0;">
-              <label>Previous Style Name</label>
-              <input type="text" value="${line.prevStyle}" onchange="updateLineField(${idx}, 'prevStyle', this.value)" />
-            </div>
+    function renderLines() {
+      const tbody = document.getElementById('lineTableBody');
+      const hrs = Number(document.getElementById('workHrs').value) || 10;
+      tbody.innerHTML = '';
+      lines.forEach((l, i) => {
+        const estCap = Math.floor((l.mp * hrs * 60 * 0.75) / 8.0);
+        tbody.innerHTML += `
+          <tr>
+            <td><input type="text" value="${l.name}" onchange="updateLine(${i}, 'name', this.value)" /></td>
+            <td><input type="number" value="${l.mp}" min="1" onchange="updateLine(${i}, 'mp', this.value)" /></td>
+            <td style="font-weight:700; color:#475569;">~${estCap.toLocaleString()} pcs</td>
+            <td><button class="btn-danger-sm" onclick="removeLine(${i})">✕</button></td>
+          </tr>
+        `;
+      });
+    }
+
+    function addOrder() {
+      const style = document.getElementById('inStyle').value.trim() || `Style-${orders.length + 1}`;
+      const qty = Number(document.getElementById('inQty').value) || 0;
+      const smv = Number(document.getElementById('inSmv').value) || 8.0;
+      const eff = Number(document.getElementById('inEff').value) || 75;
+      const startDay = Math.max(1, Number(document.getElementById('inStartDay').value) || 1);
+
+      if (qty <= 0) return alert('সঠিক Order Qty দিন।');
+
+      const color = PALETTE[orders.length % PALETTE.length];
+      orders.push({
+        id: Date.now(),
+        style,
+        qty,
+        smv,
+        eff,
+        startDay,
+        preferredLine: null,
+        color
+      });
+
+      document.getElementById('inStyle').value = `Style-${String.fromCharCode(65 + orders.length)}`;
+      renderOrders();
+      recalculateAll();
+    }
+
+    function removeOrder(idx) {
+      orders.splice(idx, 1);
+      renderOrders();
+      recalculateAll();
+    }
+
+    function renderOrders() {
+      const list = document.getElementById('orderList');
+      list.innerHTML = '';
+      orders.forEach((o, i) => {
+        list.innerHTML += `
+          <div class="order-chip" style="background:${o.color};">
+            <span>${o.style} • ${o.qty.toLocaleString()} pcs (SMV ${o.smv})</span>
+            <button onclick="removeOrder(${i})" title="Remove Style">✕</button>
           </div>
         `;
-        container.appendChild(div);
       });
     }
 
-    function generatePlan() {
-      const styleName = document.getElementById('styleName').value.trim() || 'Style-New';
-      const orderQty = Number(document.getElementById('orderQty').value) || 0;
-      const smv = Number(document.getElementById('smv').value) || 1;
-      const totalDays = Number(document.getElementById('totalDays').value) || 30;
-      const workHours = Number(document.getElementById('workHours').value) || 10;
-      const changeoverLoss = Number(document.getElementById('changeoverLoss').value) || 0;
-      const skipFriday = document.getElementById('skipFriday').value === 'yes';
+    function recalculateAll() {
+      const startStr = document.getElementById('boardStart').value;
+      const baseDate = startStr ? new Date(startStr + 'T00:00:00') : new Date();
+      const workHrs = Number(document.getElementById('workHrs').value) || 10;
+      const coLoss = Number(document.getElementById('coLoss').value) || 0;
+      const friOff = document.getElementById('friOff').value === 'yes';
 
-      const eff1 = (Number(document.getElementById('eff1').value) || 75) / 100;
-      const eff2 = (Number(document.getElementById('eff2').value) || 75) / 100;
-      const eff3 = (Number(document.getElementById('eff3').value) || 75) / 100;
-
-      const startVal = document.getElementById('startDate').value;
-      const baseDate = startVal ? new Date(startVal + 'T00:00:00') : new Date();
-
-      // Build Date Columns
-      dateColumns = [];
-      for (let d = 0; d < totalDays; d++) {
+      const totalHorizon = 35; // 35 calendar days (~30 working days)
+      dates = [];
+      for (let d = 0; d < totalHorizon; d++) {
         const dt = new Date(baseDate);
         dt.setDate(baseDate.getDate() + d);
-        const isFriday = dt.getDay() === 5;
-        dateColumns.push({
-          dayIndex: d + 1,
-          dateObj: dt,
+        const isFri = dt.getDay() === 5;
+        dates.push({
+          dayNum: d + 1,
           dateStr: dt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }),
-          dayName: dt.toLocaleDateString('en-US', { weekday: 'short' }),
-          isHoliday: skipFriday && isFriday
+          weekday: dt.toLocaleDateString('en-US', { weekday: 'short' }),
+          isOff: friOff && isFri
         });
       }
 
-      let remainingQty = orderQty;
-      const dailyMinutesPerOperator = workHours * 60;
+      // Track remaining available minutes per operator-slot on each line & day
+      // capacityRatio[lineIdx][dayIdx] = 1.0 (100% free) down to 0.0 (100% full)
+      const freeRatio = lines.map(() => dates.map(d => (d.isOff ? 0 : 1.0)));
+      schedule = lines.map(() => dates.map(() => []));
 
-      // Initialize matrix per line
-      generatedSchedule = lines.map(line => ({
-        ...line,
-        cells: [],
-        totalNewPcs: 0,
-        activeDays: 0,
-        workingDayCounter: 0,
-        learningDayCounter: 0
-      }));
+      const orderResults = orders.map(o => ({ ...o, allocated: 0, finishDay: null }));
 
-      // Step-by-step day allocation across lines (Gap Filling + Same-Day Changeover)
-      for (let d = 0; d < dateColumns.length; d++) {
-        const col = dateColumns[d];
+      // Allocate each order sequentially into earliest available capacity (including same-day partial changeover)
+      orderResults.forEach(ord => {
+        let remQty = ord.qty;
+        const effDec = ord.eff / 100;
 
-        for (let l = 0; l < generatedSchedule.length; l++) {
-          const lineObj = generatedSchedule[l];
+        for (let d = ord.startDay - 1; d < dates.length && remQty > 0; d++) {
+          if (dates[d].isOff) continue;
 
-          if (col.isHoliday) {
-            lineObj.cells.push({ type: 'holiday', newPcs: 0, bookedPcs: 0 });
-            continue;
-          }
+          for (let l = 0; l < lines.length && remQty > 0; l++) {
+            // If demo pre-booked order specifies preferred line
+            if (ord.preferredLine && lines[l].id !== ord.preferredLine) continue;
 
-          lineObj.workingDayCounter++;
-          const wDay = lineObj.workingDayCounter;
-          const fullCapacityPcs = Math.floor((lineObj.mp * dailyMinutesPerOperator * eff3) / smv);
+            let availRatio = freeRatio[l][d];
+            if (availRatio <= 0.02) continue; // Less than 2% time left, skip
 
-          // Case A: Full Booked Working Day
-          if (wDay <= lineObj.bookedDays) {
-            lineObj.cells.push({
-              type: 'booked',
-              bookedPcs: fullCapacityPcs,
-              newPcs: 0,
-              prevStyle: lineObj.prevStyle
+            const isChangeover = availRatio < 0.99;
+            const totalDayMins = lines[l].mp * workHrs * 60;
+            const lossMins = isChangeover ? (lines[l].mp * coLoss) : 0;
+            const usableMins = Math.max(0, (totalDayMins * availRatio) - lossMins);
+
+            const maxPcs = Math.floor((usableMins * effDec) / ord.smv);
+            if (maxPcs <= 0) continue;
+
+            const takePcs = Math.min(remQty, maxPcs);
+            const usedMins = (takePcs * ord.smv) / effDec + lossMins;
+            const usedRatio = Math.min(availRatio, usedMins / totalDayMins);
+
+            freeRatio[l][d] = Math.max(0, availRatio - usedRatio);
+            remQty -= takePcs;
+            ord.allocated += takePcs;
+            ord.finishDay = d + 1;
+
+            schedule[l][d].push({
+              style: ord.style,
+              pcs: takePcs,
+              color: ord.color,
+              isChangeover
             });
-            continue;
-          }
-
-          // Case B: Partial Booked Day (Same-Day Changeover Split)
-          if (wDay === lineObj.bookedDays + 1 && lineObj.partialDayPcs > 0) {
-            const usedMinutes = (lineObj.partialDayPcs * smv) / eff3;
-            const totalLineMinutes = lineObj.mp * dailyMinutesPerOperator;
-            const lossLineMinutes = lineObj.mp * changeoverLoss;
-            const freeLineMinutes = Math.max(0, totalLineMinutes - usedMinutes - lossLineMinutes);
-
-            lineObj.learningDayCounter++;
-            const curEff = lineObj.learningDayCounter === 1 ? eff1 : (lineObj.learningDayCounter === 2 ? eff2 : eff3);
-            const possibleNewPcs = Math.floor((freeLineMinutes * curEff) / smv);
-            const allocatedNew = Math.min(remainingQty, possibleNewPcs);
-
-            remainingQty -= allocatedNew;
-            lineObj.totalNewPcs += allocatedNew;
-            if (allocatedNew > 0) lineObj.activeDays++;
-
-            lineObj.cells.push({
-              type: 'split',
-              bookedPcs: lineObj.partialDayPcs,
-              newPcs: allocatedNew,
-              prevStyle: lineObj.prevStyle,
-              effUsed: Math.round(curEff * 100)
-            });
-            continue;
-          }
-
-          // Case C: Completely Free Day for New Style
-          if (remainingQty > 0) {
-            lineObj.learningDayCounter++;
-            const curEff = lineObj.learningDayCounter === 1 ? eff1 : (lineObj.learningDayCounter === 2 ? eff2 : eff3);
-            const maxDayPcs = Math.floor((lineObj.mp * dailyMinutesPerOperator * curEff) / smv);
-            const allocatedNew = Math.min(remainingQty, maxDayPcs);
-
-            remainingQty -= allocatedNew;
-            lineObj.totalNewPcs += allocatedNew;
-            if (allocatedNew > 0) lineObj.activeDays++;
-
-            lineObj.cells.push({
-              type: 'new',
-              bookedPcs: 0,
-              newPcs: allocatedNew,
-              effUsed: Math.round(curEff * 100)
-            });
-          } else {
-            lineObj.cells.push({ type: 'free', bookedPcs: 0, newPcs: 0 });
           }
         }
-      }
+      });
 
-      renderAllViews(styleName, orderQty, smv, workHours, remainingQty);
+      updateKPIs(orderResults, workHrs);
+      renderGantt();
+      renderFloorSheet();
     }
 
-    function renderAllViews(styleName, orderQty, smv, workHours, remainingQty) {
-      const totalPlanned = orderQty - remainingQty;
+    function updateKPIs(orderResults, workHrs) {
+      const totalOrd = orderResults.reduce((s, o) => s + o.qty, 0);
+      const totalAlloc = orderResults.reduce((s, o) => s + o.allocated, 0);
+      const unalloc = totalOrd - totalAlloc;
+      const totalMP = lines.reduce((s, l) => s + l.mp, 0);
+      const estDaily = Math.floor((totalMP * workHrs * 60 * 0.75) / 8.0);
 
-      // Update KPIs
-      document.getElementById('kpiOrder').innerText = `${orderQty.toLocaleString()} pcs`;
-      document.getElementById('kpiStyle').innerText = `Style: ${styleName}`;
-      document.getElementById('kpiPlanned').innerText = `${totalPlanned.toLocaleString()} pcs`;
-      document.getElementById('kpiSmv').innerText = `${smv.toFixed(2)} min`;
-      document.getElementById('kpiHours').innerText = `${workHours} Hrs/Day (${workHours * 60} min)`;
+      document.getElementById('kpiStyles').innerText = `${orders.length} Style${orders.length > 1 ? 's' : ''}`;
+      document.getElementById('kpiTotalOrder').innerText = `Total Order: ${totalOrd.toLocaleString()} pcs`;
+      document.getElementById('kpiPlanned').innerText = `${totalAlloc.toLocaleString()} pcs`;
+      document.getElementById('kpiUnplanned').innerText = unalloc === 0 ? '100% Scheduled on Board' : `Pending: ${unalloc.toLocaleString()} pcs`;
+      document.getElementById('kpiCap').innerText = `~${estDaily.toLocaleString()} pcs/day`;
+      document.getElementById('kpiLinesInfo').innerText = `${lines.length} Lines (${totalMP} Operators)`;
 
-      if (remainingQty === 0) {
-        document.getElementById('kpiStatus').innerText = '100% Order Allocated Successfully';
-        document.getElementById('kpiStatus').style.color = '#059669';
-      } else {
-        document.getElementById('kpiStatus').innerText = `Shortfall: ${remainingQty.toLocaleString()} pcs (Need more days/lines)`;
-        document.getElementById('kpiStatus').style.color = '#dc2626';
-      }
+      const maxFinish = orderResults.reduce((m, o) => Math.max(m, o.finishDay || 0), 0);
+      document.getElementById('kpiFinish').innerText = maxFinish > 0 ? `Est. Finish: Day ${maxFinish} (${dates[maxFinish - 1].dateStr})` : 'Est. Finish: -';
 
-      // Find completion date
-      let lastActiveCol = null;
-      let activeDateCount = 0;
-      dateColumns.forEach((col, dIdx) => {
-        const daySum = generatedSchedule.reduce((acc, l) => acc + l.cells[dIdx].newPcs, 0);
-        if (daySum > 0) {
-          lastActiveCol = col;
-          activeDateCount++;
-        }
+      // Legend
+      const leg = document.getElementById('legendBox');
+      leg.innerHTML = orders.map(o => `
+        <div class="legend-item">
+          <span class="dot" style="background:${o.color};"></span>
+          <span>${o.style}</span>
+        </div>
+      `).join('') + `
+        <div class="legend-item">
+          <span class="dot" style="background:var(--holiday-bg); border:1px solid #fca5a5;"></span>
+          <span>Friday Off</span>
+        </div>
+      `;
+    }
+
+    function renderGantt() {
+      let html = `<table class="plan-table"><thead><tr><th class="sticky-left">Linking Line</th>`;
+      dates.forEach(d => {
+        html += `<th style="${d.isOff ? 'background:#7f1d1d;' : ''}">D${d.dayNum}<br>${d.dateStr}<br><span style="font-weight:400;opacity:0.8;">${d.weekday}</span></th>`;
       });
-      document.getElementById('kpiDays').innerText = `${activeDateCount} Workdays`;
-      document.getElementById('kpiEndDate').innerText = lastActiveCol ? `Finish: ${lastActiveCol.dateStr} (Day ${lastActiveCol.dayIndex})` : 'Finish: N/A';
+      html += `<th>Line Total</th></tr></thead><tbody>`;
 
-      // 1. Render Matrix View
-      let matrixHTML = `<table><thead><tr><th class="sticky-col">Linking Line</th>`;
-      dateColumns.forEach(c => {
-        matrixHTML += `<th style="${c.isHoliday ? 'background:#7f1d1d;' : ''}">D${c.dayIndex}<br>${c.dateStr}<br><span style="font-weight:400;opacity:0.85;">${c.dayName}</span></th>`;
-      });
-      matrixHTML += `<th>Total New Plan</th></tr></thead><tbody>`;
+      lines.forEach((line, lIdx) => {
+        let lineSum = 0;
+        html += `<tr><td class="sticky-left">${line.name}<div style="font-size:11px;color:var(--muted);font-weight:600;">${line.mp} Operators</div></td>`;
 
-      generatedSchedule.forEach(line => {
-        matrixHTML += `<tr><td class="sticky-col">${line.name}<br><span style="font-size:11px;color:#4b5563;font-weight:600;">MP: ${line.mp} Ops</span></td>`;
-        line.cells.forEach(cell => {
-          if (cell.type === 'holiday') {
-            matrixHTML += `<td class="cell-holiday">OFF<br>(Fri)</td>`;
-          } else if (cell.type === 'booked') {
-            matrixHTML += `<td class="cell-booked">${cell.prevStyle}<br>${cell.bookedPcs.toLocaleString()}</td>`;
-          } else if (cell.type === 'split') {
-            matrixHTML += `
-              <td class="cell-split">
-                <div class="split-top">${cell.prevStyle}: ${cell.bookedPcs.toLocaleString()}</div>
-                <div class="split-bottom">+${cell.newPcs.toLocaleString()} pcs<br><span style="font-size:9px;">(${cell.effUsed}% Eff)</span></div>
+        dates.forEach((d, dIdx) => {
+          if (d.isOff) {
+            html += `<td class="gantt-cell cell-off">OFF</td>`;
+            return;
+          }
+
+          const segs = schedule[lIdx][dIdx];
+          if (segs.length === 0) {
+            html += `<td class="gantt-cell cell-open">—</td>`;
+          } else if (segs.length === 1) {
+            const s = segs[0];
+            lineSum += s.pcs;
+            html += `
+              <td class="gantt-cell" title="${s.style}: ${s.pcs.toLocaleString()} pcs">
+                <div class="bar-full" style="background:${s.color};">
+                  ${s.pcs.toLocaleString()}
+                  <span>${s.style.split(' ')[0]}</span>
+                </div>
               </td>`;
-          } else if (cell.type === 'new') {
-            matrixHTML += `<td class="cell-new">${cell.newPcs.toLocaleString()}<small>${cell.effUsed}% Eff</small></td>`;
           } else {
-            matrixHTML += `<td class="cell-free">Free</td>`;
-          }
-        });
-        matrixHTML += `<td style="font-weight:800; background:#f1f5f9;">${line.totalNewPcs.toLocaleString()} pcs</td></tr>`;
-      });
-
-      // Daily Total Row
-      matrixHTML += `<tr style="background:#e2e8f0; font-weight:800;"><td class="sticky-col" style="background:#cbd5e1;">Daily New Target</td>`;
-      dateColumns.forEach((c, dIdx) => {
-        const sum = generatedSchedule.reduce((acc, l) => acc + l.cells[dIdx].newPcs, 0);
-        matrixHTML += `<td>${sum > 0 ? sum.toLocaleString() : '-'}</td>`;
-      });
-      matrixHTML += `<td style="background:#0f62fe; color:#fff;">${totalPlanned.toLocaleString()} pcs</td></tr></tbody></table>`;
-      document.getElementById('viewMatrix').innerHTML = matrixHTML;
-
-      // 2. Render Date-Wise Floor Target Sheet
-      let dailyHTML = `<table><thead><tr><th>Day</th><th>Date</th><th>Status</th>`;
-      generatedSchedule.forEach(l => {
-        dailyHTML += `<th>${l.name} (${styleName})</th>`;
-      });
-      dailyHTML += `<th>Daily Total Target</th><th>Cumulative Output</th></tr></thead><tbody>`;
-
-      let cumulative = 0;
-      dateColumns.forEach((c, dIdx) => {
-        const dayTotal = generatedSchedule.reduce((acc, l) => acc + l.cells[dIdx].newPcs, 0);
-        cumulative += dayTotal;
-        dailyHTML += `<tr style="${c.isHoliday ? 'background:#fef2f2;' : ''}">
-          <td><strong>Day ${c.dayIndex}</strong></td>
-          <td>${c.dateStr} (${c.dayName})</td>
-          <td>${c.isHoliday ? '<span style="color:#dc2626;font-weight:700;">Holiday</span>' : 'Working'}</td>`;
-
-        generatedSchedule.forEach(l => {
-          const cell = l.cells[dIdx];
-          if (cell.type === 'split') {
-            dailyHTML += `<td style="background:#fef3c7; font-weight:700;">${cell.newPcs.toLocaleString()} pcs <small>(Changeover)</small></td>`;
-          } else if (cell.newPcs > 0) {
-            dailyHTML += `<td style="font-weight:700; color:#1e3a8a;">${cell.newPcs.toLocaleString()} pcs</td>`;
-          } else if (cell.type === 'booked') {
-            dailyHTML += `<td style="color:#6b7280;">Booked (${cell.prevStyle})</td>`;
-          } else {
-            dailyHTML += `<td style="color:#9ca3af;">0</td>`;
+            // Clean Two-Tone Split Bar for Same-Day Changeover
+            const top = segs[0];
+            const bot = segs[1];
+            lineSum += (top.pcs + bot.pcs);
+            html += `
+              <td class="gantt-cell" title="Changeover Day: ${top.style} (${top.pcs}) + ${bot.style} (${bot.pcs})">
+                <div class="bar-split">
+                  <div class="split-part" style="background:${top.color};">${top.style.split(' ')[0]}: ${top.pcs}</div>
+                  <div class="split-divider"></div>
+                  <div class="split-part" style="background:${bot.color};">${bot.style.split(' ')[0]}: ${bot.pcs}</div>
+                </div>
+              </td>`;
           }
         });
 
-        dailyHTML += `<td style="font-weight:800;">${dayTotal.toLocaleString()} pcs</td>
-          <td style="font-weight:800; color:#059669;">${cumulative.toLocaleString()} pcs</td></tr>`;
+        html += `<td style="font-weight:800; background:#f8fafc; padding:0 10px;">${lineSum.toLocaleString()}</td></tr>`;
       });
-      dailyHTML += `</tbody></table>`;
-      document.getElementById('viewDaily').innerHTML = dailyHTML;
 
-      // 3. Render Line Summary
-      let sumHTML = `<table><thead><tr><th>Linking Line</th><th>Manpower</th><th>Prior Booked Days</th><th>New Style Active Days</th><th>Total Allocated Pcs</th><th>Share %</th></tr></thead><tbody>`;
-      generatedSchedule.forEach(l => {
-        const share = totalPlanned > 0 ? ((l.totalNewPcs / totalPlanned) * 100).toFixed(1) : 0;
-        sumHTML += `<tr>
-          <td><strong>${l.name}</strong></td>
-          <td>${l.mp} Operators</td>
-          <td>${l.bookedDays} Full Days ${l.partialDayPcs > 0 ? `+ ${l.partialDayPcs} pcs` : ''}</td>
-          <td>${l.activeDays} Days</td>
-          <td style="font-weight:800; color:#0f62fe;">${l.totalNewPcs.toLocaleString()} pcs</td>
-          <td>${share}%</td>
+      // Daily Floor Total Row
+      html += `<tr style="background:#e2e8f0; font-weight:800;"><td class="sticky-left" style="background:#cbd5e1;">Daily Total Output</td>`;
+      let grandTotal = 0;
+      dates.forEach((d, dIdx) => {
+        let daySum = 0;
+        lines.forEach((_, lIdx) => {
+          schedule[lIdx][dIdx].forEach(s => daySum += s.pcs);
+        });
+        grandTotal += daySum;
+        html += `<td style="padding:8px 4px;">${daySum > 0 ? daySum.toLocaleString() : '-'}</td>`;
+      });
+      html += `<td style="background:#0f172a; color:#fff; padding:8px 10px;">${grandTotal.toLocaleString()}</td></tr></tbody></table>`;
+
+      document.getElementById('ganttView').innerHTML = html;
+    }
+
+    function renderFloorSheet() {
+      let html = `<table class="report-table"><thead><tr><th>Day</th><th>Date</th>`;
+      lines.forEach(l => html += `<th>${l.name} Target</th>`);
+      html += `<th>Daily Floor Total</th><th>Cumulative Pcs</th></tr></thead><tbody>`;
+
+      let cum = 0;
+      dates.forEach((d, dIdx) => {
+        let daySum = 0;
+        let rowCells = '';
+
+        lines.forEach((_, lIdx) => {
+          const segs = schedule[lIdx][dIdx];
+          if (d.isOff) {
+            rowCells += `<td style="color:#b91c1c; font-weight:700;">Friday Off</td>`;
+          } else if (segs.length === 0) {
+            rowCells += `<td style="color:#94a3b8;">Free</td>`;
+          } else {
+            const desc = segs.map(s => {
+              daySum += s.pcs;
+              return `<span style="color:${s.color}; font-weight:800;">${s.style}: ${s.pcs.toLocaleString()} pcs</span>`;
+            }).join(' <br><small style="color:#d97706;font-weight:700;">↻ Changeover</small><br> ');
+            rowCells += `<td>${desc}</td>`;
+          }
+        });
+
+        cum += daySum;
+        html += `<tr>
+          <td><strong>Day ${d.dayNum}</strong></td>
+          <td>${d.dateStr} (${d.weekday})</td>
+          ${rowCells}
+          <td style="font-weight:800;">${daySum.toLocaleString()} pcs</td>
+          <td style="font-weight:800; color:var(--success);">${cum.toLocaleString()} pcs</td>
         </tr>`;
       });
-      sumHTML += `</tbody></table>`;
-      document.getElementById('viewSummary').innerHTML = sumHTML;
+
+      html += `</tbody></table>`;
+      document.getElementById('floorView').innerHTML = html;
     }
 
-    function switchTab(tab) {
-      document.getElementById('tabMatrix').classList.toggle('active', tab === 'matrix');
-      document.getElementById('tabDaily').classList.toggle('active', tab === 'daily');
-      document.getElementById('tabSummary').classList.toggle('active', tab === 'summary');
-
-      document.getElementById('viewMatrix').style.display = tab === 'matrix' ? 'block' : 'none';
-      document.getElementById('viewDaily').style.display = tab === 'daily' ? 'block' : 'none';
-      document.getElementById('viewSummary').style.display = tab === 'summary' ? 'block' : 'none';
+    function setView(view) {
+      document.getElementById('btnGantt').classList.toggle('active', view === 'gantt');
+      document.getElementById('btnFloor').classList.toggle('active', view === 'floor');
+      document.getElementById('ganttView').style.display = view === 'gantt' ? 'block' : 'none';
+      document.getElementById('floorView').style.display = view === 'floor' ? 'block' : 'none';
     }
 
-    function exportCSV() {
-      const styleName = document.getElementById('styleName').value.trim() || 'Style';
-      let csv = ['Day,Date,Weekday,' + generatedSchedule.map(l => l.name).join(',') + ',Daily_Total,Cumulative'];
+    function exportExcel() {
+      let csv = ['Day,Date,Weekday,' + lines.map(l => l.name).join(',') + ',Daily_Total,Cumulative'];
       let cum = 0;
-      dateColumns.forEach((c, dIdx) => {
-        const rowVals = generatedSchedule.map(l => l.cells[dIdx].newPcs);
-        const daySum = rowVals.reduce((a, b) => a + b, 0);
+      dates.forEach((d, dIdx) => {
+        let daySum = 0;
+        const cols = lines.map((_, lIdx) => {
+          const segs = schedule[lIdx][dIdx];
+          if (segs.length === 0) return '0';
+          return `"${segs.map(s => { daySum += s.pcs; return `${s.style}: ${s.pcs}`; }).join(' + ')}"`;
+        });
         cum += daySum;
-        csv.push(`Day ${c.dayIndex},"${c.dateStr}",${c.dayName},${rowVals.join(',')},${daySum},${cum}`);
+        csv.push(`Day ${d.dayNum},"${d.dateStr}",${d.weekday},${cols.join(',')},${daySum},${cum}`);
       });
 
       const blob = new Blob([csv.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = `${styleName}_Linking_Plan.csv`;
-      link.click();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Linking_Production_Plan.csv`;
+      a.click();
     }
 
-    initDefaultDate();
-    loadChangeoverPreset();
+    init();
   </script>
 </body>
 </html>
