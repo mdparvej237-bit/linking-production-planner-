@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Special Operation — Hours & Subcontract MP Calculator</title>
+  <title>Special Operation — 2-Sheet Production & MP Planner</title>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
-    body { margin: 0; background: #f1f5f9; color: #0f172a; font-size: 13px; }
+    body { margin: 0; background: #f1f5f9; color: #0f172a; font-size: 12px; }
 
     .topbar {
       background: #ffffff;
       border-bottom: 2px solid #1d4ed8;
-      padding: 14px 22px;
+      padding: 12px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
     }
-    .topbar h1 { margin: 0; font-size: 18px; font-weight: 800; }
+    .topbar h1 { margin: 0; font-size: 18px; font-weight: 800; color: #0f172a; }
     .topbar p { margin: 2px 0 0 0; font-size: 12px; color: #475569; }
 
     .btn {
@@ -33,61 +33,133 @@
     .btn-primary:hover { background: #1e40af; }
     .btn-success { background: #047857; color: #fff; }
     .btn-outline { background: #fff; border-color: #cbd5e1; color: #0f172a; }
-    .btn-del { background: #fee2e2; color: #b91c1c; border: none; padding: 4px 8px; border-radius: 4px; font-weight: 700; cursor: pointer; }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-del { background: #fee2e2; color: #b91c1c; border: none; padding: 3px 7px; border-radius: 4px; font-weight: 700; cursor: pointer; }
 
-    .container { padding: 16px 22px; max-width: 1400px; margin: 0 auto; }
+    .container { padding: 14px 20px; max-width: 100%; }
 
-    .card {
+    .settings-bar {
       background: #ffffff;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-    }
-
-    .controls-bar {
+      padding: 12px 16px;
+      margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
       align-items: end;
     }
     .field { display: flex; flex-direction: column; }
-    .field label { font-size: 11px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    .field label { font-size: 11px; font-weight: 700; color: #334155; margin-bottom: 3px; }
     .field input {
-      padding: 7px 9px;
+      padding: 6px 8px;
       border: 1px solid #94a3b8;
-      border-radius: 5px;
-      font-size: 13px;
+      border-radius: 4px;
+      font-size: 12px;
       font-weight: 700;
-      width: 125px;
+      width: 115px;
       color: #0f172a;
     }
-    .field input:focus { outline: 2px solid #1d4ed8; border-color: #1d4ed8; }
 
-    .table-wrap { overflow-x: auto; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; }
-    table { width: 100%; border-collapse: collapse; min-width: 820px; }
-    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: center; font-size: 13px; }
-    th { background: #1e293b; color: #ffffff; font-weight: 700; font-size: 12px; }
-    td input {
-      width: 100%;
-      padding: 5px 7px;
-      border: 1px solid #cbd5e1;
-      border-radius: 4px;
-      font-weight: 700;
-      text-align: center;
-      font-size: 13px;
+    /* Sheet Tabs */
+    .sheet-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
     }
-    td input[type="date"] { width: auto; }
+    .sheet-tab {
+      padding: 9px 16px;
+      border-radius: 6px 6px 0 0;
+      border: 1px solid #cbd5e1;
+      border-bottom: none;
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .sheet-tab.active {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
 
-    .hrs-badge { font-weight: 800; color: #1d4ed8; }
-    .sub-zero { color: #047857; font-weight: 700; }
-    .sub-need { background: #fef3c7; color: #b45309; font-weight: 800; }
-    tr.total-row td { background: #e2e8f0; font-weight: 800; border-top: 2px solid #475569; }
+    .sheet-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 0 8px 8px 8px;
+      padding: 14px;
+    }
+    .sheet-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .sheet-toolbar h2 { margin: 0; font-size: 14px; font-weight: 800; color: #0f172a; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid #94a3b8; background: #fff; }
+    table.grid-tbl { width: 100%; border-collapse: collapse; white-space: nowrap; }
+    table.grid-tbl th, table.grid-tbl td {
+      border: 1px solid #94a3b8;
+      padding: 6px 8px;
+      text-align: center;
+      font-size: 12px;
+    }
+    table.grid-tbl th {
+      background: #1e293b;
+      color: #ffffff;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    table.grid-tbl th.meta-th { background: #0f172a; }
+    td.meta-td { background: #f8fafc; font-weight: 600; }
+    td.meta-bold { background: #f1f5f9; font-weight: 800; }
+
+    td.pcs-input-cell { padding: 2px; background: #ffffff; min-width: 72px; }
+    td.pcs-input-cell input {
+      width: 68px;
+      padding: 4px;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 12px;
+      color: #0f172a;
+    }
+    td.pcs-input-cell input:focus { outline: 2px solid #1d4ed8; background: #eff6ff; }
+
+    td.meta-input-cell { padding: 2px; background: #f8fafc; }
+    td.meta-input-cell input {
+      width: 85px;
+      padding: 4px;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    tr.total-row td {
+      background: #e2e8f0;
+      font-weight: 800;
+      border-top: 2px solid #475569;
+    }
+
+    .sub-alert { background: #fef3c7; color: #92400e; font-weight: 800; }
+    .sub-ok { background: #dcfce7; color: #166534; font-weight: 700; }
+    .hrs-val { color: #1d4ed8; font-weight: 800; }
+    .mp-val { color: #0f172a; font-weight: 800; }
 
     @media print {
       .no-print { display: none !important; }
-      .card { border: none; padding: 0; }
-      body { background: #fff; }
+      .container { padding: 0; }
+      .sheet-card { border: none; padding: 0; }
     }
   </style>
 </head>
@@ -95,189 +167,362 @@
 
   <div class="topbar">
     <div>
-      <h1>SPECIAL OPERATION — HOURS & SUBCONTRACT MP PLANNER</h1>
-      <p>Day-Wise Required Pcs & SMV → Required Hours & Subcontract Manpower Calculation</p>
+      <h1>SPECIAL OPERATION — 2-SHEET PLANNER</h1>
+      <p>Sheet 1: Left-to-Right Date-Wise Required Pcs • Sheet 2: Date-Wise Required Hours & Manpower Details</p>
     </div>
     <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
-      <button type="button" class="btn btn-primary" onclick="addDayRow()">+ Add Date Row</button>
-      <button type="button" class="btn btn-success" onclick="exportCSV()">📥 Export Excel (CSV)</button>
-      <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ Print</button>
+      <button type="button" class="btn btn-success" onclick="exportAllCSV()">📥 Export Both Sheets (CSV)</button>
+      <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ Print Current Sheet</button>
     </div>
   </div>
 
   <div class="container">
-    <div class="card no-print">
-      <div class="controls-bar">
-        <div class="field">
-          <label>Operation Name</label>
-          <input type="text" id="opName" value="Button Attach" style="width:160px;" />
-        </div>
-        <div class="field">
-          <label>Own Manpower (Available)</label>
-          <input type="number" id="ownMp" value="10" min="0" oninput="calculateAll()" />
-        </div>
-        <div class="field">
-          <label>Efficiency (%)</label>
-          <input type="number" id="effPct" value="75" min="1" max="100" oninput="calculateAll()" />
-        </div>
-        <div class="field">
-          <label>Working Hours / Day</label>
-          <input type="number" id="shiftHrs" value="10" step="0.5" min="0.5" oninput="calculateAll()" />
-        </div>
+    <!-- Common Floor Parameters -->
+    <div class="settings-bar no-print">
+      <div class="field">
+        <label>Start Date</label>
+        <input type="date" id="startDate" onchange="recalculate()" style="width:130px;" />
+      </div>
+      <div class="field">
+        <label>Total Days (Cols)</label>
+        <input type="number" id="dayCount" value="15" min="1" max="60" onchange="recalculate()" />
+      </div>
+      <div class="field">
+        <label>Own Manpower</label>
+        <input type="number" id="ownMp" value="10" min="0" oninput="recalculate()" />
+      </div>
+      <div class="field">
+        <label>Efficiency (%)</label>
+        <input type="number" id="effPct" value="75" min="1" max="100" oninput="recalculate()" />
+      </div>
+      <div class="field">
+        <label>Working Hrs / Day</label>
+        <input type="number" id="shiftHrs" value="10" step="0.5" min="0.5" oninput="recalculate()" />
       </div>
     </div>
 
-    <div class="card" style="padding:12px;">
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th style="width:140px;">Date</th>
-              <th style="width:140px;">Required Pcs</th>
-              <th style="width:120px;">SMV (Min)</th>
-              <th style="width:130px;">Required Mins</th>
-              <th style="width:130px;">Required Hrs</th>
-              <th style="width:100px;">Own MP</th>
-              <th style="width:130px;">Subcontract MP (Exact)</th>
-              <th style="width:140px;">Subcontract MP (Need)</th>
-              <th class="no-print" style="width:60px;">Del</th>
-            </tr>
-          </thead>
-          <tbody id="rowsBody"></tbody>
-        </table>
+    <!-- Sheet Switcher Tabs -->
+    <div class="sheet-tabs no-print">
+      <button type="button" class="sheet-tab active" id="tabSheet1" onclick="switchSheet('s1')">
+        📄 Sheet 1: Date-Wise Required Pcs (Left → Right)
+      </button>
+      <button type="button" class="sheet-tab" id="tabSheet2" onclick="switchSheet('s2')">
+        📊 Sheet 2: Date-Wise Manpower & Hours Details
+      </button>
+    </div>
+
+    <!-- SHEET 1: LEFT TO RIGHT DATE-WISE PRODUCTION INPUT -->
+    <div class="sheet-card" id="sheet1Panel">
+      <div class="sheet-toolbar">
+        <h2>SHEET 1 — DATE-WISE REQUIRED PRODUCTION (LEFT TO RIGHT)</h2>
+        <div class="no-print" style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-primary" onclick="addStyleRow()">+ Add Style / Operation Row</button>
+          <button type="button" class="btn btn-outline" onclick="switchSheet('s2')">Go to Manpower Sheet →</button>
+        </div>
       </div>
+      <div class="table-wrap" id="sheet1TableWrap"></div>
+    </div>
+
+    <!-- SHEET 2: DATE-WISE MANPOWER & HOURS DETAILS -->
+    <div class="sheet-card" id="sheet2Panel" style="display:none;">
+      <div class="sheet-toolbar">
+        <h2>SHEET 2 — DATE-WISE MANPOWER & HOURS DETAILS</h2>
+        <div class="no-print" style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-outline" onclick="switchSheet('s1')">← Back to Production Sheet</button>
+        </div>
+      </div>
+      <div class="table-wrap" id="sheet2TableWrap"></div>
     </div>
   </div>
 
   <script>
-    let rowsData = [];
+    let dateHeaders = [];
+    let rows = [];
 
-    function addISOdays(base, add) {
-      const d = new Date(base);
-      d.setDate(d.getDate() + add);
-      return d.toISOString().split('T')[0];
-    }
-
-    function initRows() {
+    function init() {
       const today = new Date();
-      rowsData = [
-        { id: 1, date: addISOdays(today, 0), pcs: 4000, smv: 1.50 },
-        { id: 2, date: addISOdays(today, 1), pcs: 3500, smv: 1.50 },
-        { id: 3, date: addISOdays(today, 2), pcs: 2500, smv: 1.50 },
-        { id: 4, date: addISOdays(today, 3), pcs: 5000, smv: 1.50 }
+      document.getElementById('startDate').value = today.toISOString().split('T')[0];
+
+      rows = [
+        {
+          id: 1,
+          style: 'ST-101',
+          operation: 'Button Attach',
+          smv: 1.50,
+          dailyPcs: [4000, 3500, 2500, 5000, 3000, 3000, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        },
+        {
+          id: 2,
+          style: 'ST-102',
+          operation: 'Bartack',
+          smv: 0.80,
+          dailyPcs: [2000, 2000, 2500, 2000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        }
       ];
-      calculateAll();
+
+      recalculate();
     }
 
-    function addDayRow() {
-      const lastDateStr = rowsData.length > 0 ? rowsData[rowsData.length - 1].date : new Date().toISOString().split('T')[0];
-      const nextDate = addISOdays(new Date(lastDateStr + 'T00:00:00'), 1);
-      const lastSmv = rowsData.length > 0 ? rowsData[rowsData.length - 1].smv : 1.50;
-      rowsData.push({
+    function switchSheet(which) {
+      document.getElementById('tabSheet1').classList.toggle('active', which === 's1');
+      document.getElementById('tabSheet2').classList.toggle('active', which === 's2');
+      document.getElementById('sheet1Panel').style.display = which === 's1' ? 'block' : 'none';
+      document.getElementById('sheet2Panel').style.display = which === 's2' ? 'block' : 'none';
+    }
+
+    function addStyleRow() {
+      const cols = Math.max(1, Number(document.getElementById('dayCount').value) || 15);
+      rows.push({
         id: Date.now() + Math.floor(Math.random() * 1000),
-        date: nextDate,
-        pcs: 3000,
-        smv: lastSmv
+        style: `ST-${103 + rows.length}`,
+        operation: 'Button Attach',
+        smv: 1.20,
+        dailyPcs: new Array(cols).fill(0)
       });
-      calculateAll();
+      recalculate();
     }
 
-    function deleteRow(id) {
-      if (rowsData.length <= 1) return alert('কমপক্ষে ১টি দিনের রো থাকতে হবে।');
-      rowsData = rowsData.filter(r => r.id !== id);
-      calculateAll();
+    function deleteStyleRow(id) {
+      if (rows.length <= 1) return alert('কমপক্ষে ১টি রো থাকতে হবে।');
+      rows = rows.filter(r => r.id !== id);
+      recalculate();
     }
 
-    function updateField(id, field, val) {
-      const target = rowsData.find(r => r.id === id);
-      if (!target) return;
-      target[field] = field === 'date' ? val : (Number(val) || 0);
-      calculateAll();
+    function updateMeta(id, field, val) {
+      const r = rows.find(item => item.id === id);
+      if (!r) return;
+      r[field] = field === 'smv' ? Math.max(0.01, Number(val) || 0.1) : val;
+      recalculate();
     }
 
-    function calculateAll() {
+    function updateDailyPcs(id, colIdx, val) {
+      const r = rows.find(item => item.id === id);
+      if (!r) return;
+      r.dailyPcs[colIdx] = Math.max(0, Number(val) || 0);
+      recalculate();
+    }
+
+    function recalculate() {
+      const startStr = document.getElementById('startDate').value;
+      const baseDate = startStr ? new Date(startStr + 'T00:00:00') : new Date();
+      const cols = Math.max(1, Math.min(60, Number(document.getElementById('dayCount').value) || 15));
       const ownMp = Math.max(0, Number(document.getElementById('ownMp').value) || 0);
       const eff = Math.max(1, Number(document.getElementById('effPct').value) || 75) / 100;
       const shiftHrs = Math.max(0.5, Number(document.getElementById('shiftHrs').value) || 10);
 
-      const ownCapHrs = ownMp * shiftHrs;
-      const tbody = document.getElementById('rowsBody');
-      tbody.innerHTML = '';
-
-      let sumPcs = 0;
-      let sumMins = 0;
-      let sumHrs = 0;
-      let maxSubNeed = 0;
-
-      rowsData.forEach(r => {
-        const reqMins = (r.pcs * r.smv) / eff;
-        const reqHrs = reqMins / 60;
-        const shortfallHrs = Math.max(0, reqHrs - ownCapHrs);
-        const subExact = shortfallHrs / shiftHrs;
-        const subNeed = Math.ceil(subExact);
-
-        sumPcs += r.pcs;
-        sumMins += reqMins;
-        sumHrs += reqHrs;
-        if (subNeed > maxSubNeed) maxSubNeed = subNeed;
-
-        const subClass = subNeed > 0 ? 'sub-need' : 'sub-zero';
-
-        tbody.innerHTML += `
-          <tr>
-            <td><input type="date" value="${r.date}" onchange="updateField(${r.id}, 'date', this.value)" /></td>
-            <td><input type="number" value="${r.pcs}" min="0" onchange="updateField(${r.id}, 'pcs', this.value)" /></td>
-            <td><input type="number" value="${r.smv}" step="0.01" min="0.01" onchange="updateField(${r.id}, 'smv', this.value)" /></td>
-            <td>${Math.round(reqMins).toLocaleString()}</td>
-            <td class="hrs-badge">${reqHrs.toFixed(2)} Hrs</td>
-            <td>${ownMp}</td>
-            <td>${subExact.toFixed(2)}</td>
-            <td class="${subClass}">${subNeed} জন</td>
-            <td class="no-print"><button type="button" class="btn-del" onclick="deleteRow(${r.id})">✕</button></td>
-          </tr>
-        `;
+      // Sync dailyPcs length to cols
+      rows.forEach(r => {
+        if (r.dailyPcs.length < cols) {
+          r.dailyPcs = [...r.dailyPcs, ...new Array(cols - r.dailyPcs.length).fill(0)];
+        } else if (r.dailyPcs.length > cols) {
+          r.dailyPcs = r.dailyPcs.slice(0, cols);
+        }
       });
 
-      tbody.innerHTML += `
-        <tr class="total-row">
-          <td>TOTAL / PEAK</td>
-          <td>${sumPcs.toLocaleString()}</td>
-          <td>-</td>
-          <td>${Math.round(sumMins).toLocaleString()}</td>
-          <td class="hrs-badge">${sumHrs.toFixed(2)} Hrs</td>
-          <td>${ownMp}</td>
-          <td>-</td>
-          <td style="color:#b45309;">Peak: ${maxSubNeed} জন</td>
-          <td class="no-print"></td>
-        </tr>
-      `;
+      dateHeaders = [];
+      for (let d = 0; d < cols; d++) {
+        const dt = new Date(baseDate);
+        dt.setDate(baseDate.getDate() + d);
+        dateHeaders.push({
+          label: dt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }),
+          iso: dt.toISOString().split('T')[0]
+        });
+      }
+
+      // Compute date-wise required pcs, required hours, total MP needed, and subcontract MP needed
+      const dayStats = [];
+      for (let d = 0; d < cols; d++) {
+        let dayPcs = 0;
+        let dayReqMins = 0;
+
+        rows.forEach(r => {
+          const p = Number(r.dailyPcs[d]) || 0;
+          const s = Number(r.smv) || 0;
+          dayPcs += p;
+          dayReqMins += (p * s) / eff;
+        });
+
+        const reqHrs = dayReqMins / 60;
+        const totalMpExact = reqHrs / shiftHrs;
+        const totalMpNeed = Math.ceil(totalMpExact);
+        const subMpNeed = Math.max(0, totalMpNeed - ownMp);
+
+        dayStats.push({
+          dateLabel: dateHeaders[d].label,
+          iso: dateHeaders[d].iso,
+          pcs: dayPcs,
+          reqHrs,
+          totalMpExact,
+          totalMpNeed,
+          ownMp,
+          subMpNeed
+        });
+      }
+
+      renderSheet1(dayStats);
+      renderSheet2(dayStats);
     }
 
-    function exportCSV() {
-      const op = document.getElementById('opName').value.trim() || 'Special_Op';
+    function renderSheet1(dayStats) {
+      let html = `<table class="grid-tbl"><thead><tr>
+        <th class="meta-th">Style</th>
+        <th class="meta-th">Operation</th>
+        <th class="meta-th">SMV</th>
+        <th class="meta-th">Row Total Pcs</th>`;
+
+      dateHeaders.forEach(h => {
+        html += `<th>${h.label}</th>`;
+      });
+
+      html += `<th class="meta-th no-print">Del</th></tr></thead><tbody>`;
+
+      rows.forEach(r => {
+        const rowSum = r.dailyPcs.reduce((a, b) => a + (Number(b) || 0), 0);
+        html += `<tr>
+          <td class="meta-input-cell"><input type="text" value="${r.style}" onchange="updateMeta(${r.id}, 'style', this.value)" /></td>
+          <td class="meta-input-cell"><input type="text" value="${r.operation}" onchange="updateMeta(${r.id}, 'operation', this.value)" /></td>
+          <td class="meta-input-cell"><input type="number" step="0.01" min="0.01" value="${r.smv}" onchange="updateMeta(${r.id}, 'smv', this.value)" /></td>
+          <td class="meta-bold" style="color:#1d4ed8;">${rowSum.toLocaleString()}</td>`;
+
+        r.dailyPcs.forEach((p, idx) => {
+          html += `<td class="pcs-input-cell"><input type="number" min="0" value="${p}" onchange="updateDailyPcs(${r.id}, ${idx}, this.value)" /></td>`;
+        });
+
+        html += `<td class="no-print"><button type="button" class="btn-del" onclick="deleteStyleRow(${r.id})">✕</button></td></tr>`;
+      });
+
+      const grandPcs = dayStats.reduce((a, b) => a + b.pcs, 0);
+      html += `<tr class="total-row">
+        <td colspan="3" style="text-align:right; padding-right:10px;">DATE-WISE TOTAL REQUIRED PCS</td>
+        <td>${grandPcs.toLocaleString()}</td>`;
+
+      dayStats.forEach(st => {
+        html += `<td>${st.pcs > 0 ? st.pcs.toLocaleString() : '0'}</td>`;
+      });
+
+      html += `<td class="no-print"></td></tr></tbody></table>`;
+      document.getElementById('sheet1TableWrap').innerHTML = html;
+    }
+
+    function renderSheet2(dayStats) {
+      const totalPcs = dayStats.reduce((a, b) => a + b.pcs, 0);
+      const totalHrs = dayStats.reduce((a, b) => a + b.reqHrs, 0);
+      const peakTotalMp = dayStats.reduce((m, b) => Math.max(m, b.totalMpNeed), 0);
+      const peakSubMp = dayStats.reduce((m, b) => Math.max(m, b.subMpNeed), 0);
+
+      // Left-to-Right Date Columns for Sheet 2 Details
+      let html = `<table class="grid-tbl"><thead><tr>
+        <th class="meta-th" style="min-width:170px; text-align:left;">Date-Wise Details</th>
+        <th class="meta-th">Total / Peak</th>`;
+
+      dayStats.forEach(st => {
+        html += `<th>${st.dateLabel}</th>`;
+      });
+
+      html += `</tr></thead><tbody>`;
+
+      // Row 1: Required Pcs
+      html += `<tr>
+        <td class="meta-bold" style="text-align:left;">Required Pcs</td>
+        <td class="meta-bold">${totalPcs.toLocaleString()}</td>`;
+      dayStats.forEach(st => html += `<td class="meta-td">${st.pcs.toLocaleString()}</td>`);
+      html += `</tr>`;
+
+      // Row 2: Required Hours
+      html += `<tr>
+        <td class="meta-bold" style="text-align:left;">Required Hours (Hrs)</td>
+        <td class="hrs-val">${totalHrs.toFixed(2)} Hrs</td>`;
+      dayStats.forEach(st => html += `<td class="hrs-val">${st.reqHrs.toFixed(2)}</td>`);
+      html += `</tr>`;
+
+      // Row 3: Own Manpower
+      html += `<tr>
+        <td class="meta-bold" style="text-align:left;">Own Manpower (Available)</td>
+        <td class="meta-td">${dayStats[0] ? dayStats[0].ownMp : 0}</td>`;
+      dayStats.forEach(st => html += `<td class="meta-td">${st.ownMp}</td>`);
+      html += `</tr>`;
+
+      // Row 4: Total MP Required (Round Up)
+      html += `<tr>
+        <td class="meta-bold" style="text-align:left;">Total MP Required (Need)</td>
+        <td class="mp-val">Peak: ${peakTotalMp}</td>`;
+      dayStats.forEach(st => html += `<td class="mp-val">${st.totalMpNeed}</td>`);
+      html += `</tr>`;
+
+      // Row 5: Total MP Exact
+      html += `<tr>
+        <td class="meta-td" style="text-align:left; color:#475569;">Total MP (Exact Decimal)</td>
+        <td class="meta-td">-</td>`;
+      dayStats.forEach(st => html += `<td class="meta-td" style="color:#475569;">${st.totalMpExact.toFixed(2)}</td>`);
+      html += `</tr>`;
+
+      // Row 6: Subcontract MP Required
+      html += `<tr class="total-row">
+        <td style="text-align:left;">Subcontract MP Required</td>
+        <td style="color:#b45309;">Peak: ${peakSubMp}</td>`;
+      dayStats.forEach(st => {
+        const cls = st.subMpNeed > 0 ? 'sub-alert' : 'sub-ok';
+        html += `<td class="${cls}">${st.subMpNeed}</td>`;
+      });
+      html += `</tr>`;
+
+      html += `</tbody></table>`;
+      document.getElementById('sheet2TableWrap').innerHTML = html;
+    }
+
+    function exportAllCSV() {
       const ownMp = Number(document.getElementById('ownMp').value) || 0;
       const eff = (Number(document.getElementById('effPct').value) || 75) / 100;
       const shiftHrs = Number(document.getElementById('shiftHrs').value) || 10;
-      const ownCapHrs = ownMp * shiftHrs;
 
-      const lines = ['Date,Required_Pcs,SMV,Required_Mins,Required_Hrs,Own_MP,Subcontract_MP_Exact,Subcontract_MP_Need'];
-      rowsData.forEach(r => {
-        const reqMins = (r.pcs * r.smv) / eff;
-        const reqHrs = reqMins / 60;
-        const shortfall = Math.max(0, reqHrs - ownCapHrs);
-        const subExact = shortfall / shiftHrs;
-        const subNeed = Math.ceil(subExact);
-        lines.push(`${r.date},${r.pcs},${r.smv},${Math.round(reqMins)},${reqHrs.toFixed(2)},${ownMp},${subExact.toFixed(2)},${subNeed}`);
+      const csv = ['--- SHEET 1: DATE-WISE REQUIRED PCS ---'];
+      csv.push(['Style', 'Operation', 'SMV', 'Row_Total', ...dateHeaders.map(h => h.label)].join(','));
+      rows.forEach(r => {
+        const sum = r.dailyPcs.reduce((a, b) => a + (Number(b) || 0), 0);
+        csv.push([r.style, `"${r.operation}"`, r.smv, sum, ...r.dailyPcs].join(','));
       });
 
-      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      csv.push('');
+      csv.push('--- SHEET 2: DATE-WISE MANPOWER & HOURS DETAILS ---');
+      const labels = dateHeaders.map(h => h.label);
+      const pcsRow = [];
+      const hrsRow = [];
+      const totalMpRow = [];
+      const subMpRow = [];
+
+      dateHeaders.forEach((_, d) => {
+        let pSum = 0;
+        let mSum = 0;
+        rows.forEach(r => {
+          const p = Number(r.dailyPcs[d]) || 0;
+          pSum += p;
+          mSum += (p * (Number(r.smv) || 0)) / eff;
+        });
+        const hrs = mSum / 60;
+        const totMp = Math.ceil(hrs / shiftHrs);
+        const subMp = Math.max(0, totMp - ownMp);
+
+        pcsRow.push(pSum);
+        hrsRow.push(hrs.toFixed(2));
+        totalMpRow.push(totMp);
+        subMpRow.push(subMp);
+      });
+
+      csv.push(['Details', ...labels].join(','));
+      csv.push(['Required_Pcs', ...pcsRow].join(','));
+      csv.push(['Required_Hrs', ...hrsRow].join(','));
+      csv.push(['Own_MP', ...labels.map(() => ownMp)].join(','));
+      csv.push(['Total_MP_Required', ...totalMpRow].join(','));
+      csv.push(['Subcontract_MP_Required', ...subMpRow].join(','));
+
+      const blob = new Blob([csv.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `${op}_Subcontract_Plan.csv`;
+      a.download = `Special_Op_2Sheet_Plan.csv`;
       a.click();
     }
 
-    initRows();
+    init();
   </script>
 </body>
 </html>
