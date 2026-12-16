@@ -3,39 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Linking Production Planning Sheet — Click-to-Assign IE Board</title>
+  <title>Special Operation — Hours & Subcontract MP Calculator</title>
   <style>
-    :root {
-      --bg: #f1f5f9;
-      --white: #ffffff;
-      --border: #cbd5e1;
-      --text: #0f172a;
-      --muted: #475569;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --success: #047857;
-      --warning: #b45309;
-      --danger: #b91c1c;
-      --holiday-bg: #fee2e2;
-      --holiday-text: #b91c1c;
-    }
-
     * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); font-size: 12px; }
+    body { margin: 0; background: #f1f5f9; color: #0f172a; font-size: 13px; }
 
-    /* Header */
-    .header {
-      background: var(--white);
-      border-bottom: 2px solid var(--primary);
-      padding: 12px 20px;
+    .topbar {
+      background: #ffffff;
+      border-bottom: 2px solid #1d4ed8;
+      padding: 14px 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
     }
-    .header h1 { margin: 0; font-size: 18px; font-weight: 800; color: #0f172a; }
-    .header p { margin: 2px 0 0 0; font-size: 12px; color: var(--muted); }
+    .topbar h1 { margin: 0; font-size: 18px; font-weight: 800; }
+    .topbar p { margin: 2px 0 0 0; font-size: 12px; color: #475569; }
 
     .btn {
       padding: 7px 13px;
@@ -44,811 +28,256 @@
       font-size: 12px;
       cursor: pointer;
       border: 1px solid transparent;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
-    .btn-outline:hover { background: #f8fafc; }
-    .btn-del { background: #fee2e2; color: #b91c1c; padding: 3px 7px; border-radius: 4px; font-size: 11px; border: none; cursor: pointer; font-weight: 700; }
+    .btn-primary { background: #1d4ed8; color: #fff; }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-success { background: #047857; color: #fff; }
+    .btn-outline { background: #fff; border-color: #cbd5e1; color: #0f172a; }
+    .btn-del { background: #fee2e2; color: #b91c1c; border: none; padding: 4px 8px; border-radius: 4px; font-weight: 700; cursor: pointer; }
 
-    .container { padding: 14px 20px; max-width: 100%; }
+    .container { padding: 16px 22px; max-width: 1400px; margin: 0 auto; }
 
-    /* Setup Panel */
-    .setup-box {
-      background: var(--white);
-      border: 1px solid var(--border);
+    .card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
       border-radius: 8px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-    .setup-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: #1e293b;
-      margin: 0 0 10px 0;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #e2e8f0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
     }
 
-    .form-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
-      gap: 8px;
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
       align-items: end;
     }
     .field { display: flex; flex-direction: column; }
-    .field label { font-size: 11px; font-weight: 700; color: #334155; margin-bottom: 3px; }
-    .field input, .field select {
-      padding: 6px 8px;
+    .field label { font-size: 11px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    .field input {
+      padding: 7px 9px;
       border: 1px solid #94a3b8;
-      border-radius: 4px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #0f172a;
-      background: #fff;
-    }
-    .field input:focus, .field select:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
-
-    /* Open Line Clickable Box */
-    .open-line-box {
-      margin-top: 12px;
-      background: #eff6ff;
-      border: 2px dashed #3b82f6;
-      border-radius: 8px;
-      padding: 12px;
-    }
-    .open-box-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .open-box-header strong {
-      font-size: 13px;
-      color: #1e3a8a;
-    }
-    .balance-pill {
-      background: #fef3c7;
-      border: 1px solid #f59e0b;
-      color: #92400e;
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-weight: 800;
-      font-size: 12px;
-    }
-    .balance-pill.done {
-      background: #dcfce7;
-      border-color: #22c55e;
-      color: #166534;
-    }
-
-    .open-cards-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .clickable-line {
-      background: #ffffff;
-      border: 2px solid #22c55e;
-      border-radius: 7px;
-      padding: 8px 12px;
-      cursor: pointer;
-      transition: 0.15s;
-      min-width: 195px;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-    }
-    .clickable-line:hover {
-      background: #dcfce7;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 6px rgba(0,0,0,0.08);
-    }
-    .clickable-line.partial {
-      border-color: #f59e0b;
-    }
-    .clickable-line.partial:hover {
-      background: #fef3c7;
-    }
-    .clickable-line.full {
-      border-color: #cbd5e1;
-      background: #f1f5f9;
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-    .cl-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 800;
-      font-size: 13px;
-      color: #0f172a;
-      margin-bottom: 4px;
-    }
-    .cl-tag {
-      font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 10px;
-      background: #16a34a;
-      color: #fff;
-      font-weight: 700;
-    }
-    .clickable-line.partial .cl-tag { background: #d97706; }
-    .clickable-line.full .cl-tag { background: #64748b; }
-    .cl-sub { font-size: 11px; color: #334155; font-weight: 600; }
-
-    /* Global Floor Settings */
-    .global-rules {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid #e2e8f0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
-    .mp-edit-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      padding: 4px 8px;
       border-radius: 5px;
+      font-size: 13px;
       font-weight: 700;
+      width: 125px;
+      color: #0f172a;
     }
-    .mp-edit-chip input {
-      width: 48px;
-      padding: 2px 4px;
-      border: 1px solid #94a3b8;
-      border-radius: 3px;
-      text-align: center;
-      font-weight: 700;
-    }
+    .field input:focus { outline: 2px solid #1d4ed8; border-color: #1d4ed8; }
 
-    /* Standard Planning Table */
-    .board-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-    }
-    .table-container {
-      overflow-x: auto;
-      border: 1px solid #94a3b8;
-      background: #fff;
-    }
-    table.plan-sheet {
-      border-collapse: collapse;
+    .table-wrap { overflow-x: auto; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; min-width: 820px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: center; font-size: 13px; }
+    th { background: #1e293b; color: #ffffff; font-weight: 700; font-size: 12px; }
+    td input {
       width: 100%;
-      white-space: nowrap;
-    }
-    table.plan-sheet th, table.plan-sheet td {
-      border: 1px solid #94a3b8;
-      padding: 6px 8px;
+      padding: 5px 7px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-weight: 700;
       text-align: center;
-      font-size: 12px;
+      font-size: 13px;
     }
-    table.plan-sheet th {
-      background: #1e293b;
-      color: #ffffff;
-      font-weight: 700;
-      position: sticky;
-      top: 0;
-      z-index: 2;
-    }
-    table.plan-sheet th.meta-th {
-      background: #0f172a;
-      color: #f8fafc;
-    }
-    td.meta-td {
-      background: #f8fafc;
-      font-weight: 600;
-      color: #0f172a;
-    }
-    td.meta-bold {
-      background: #f1f5f9;
-      font-weight: 800;
-      color: #0f172a;
-    }
+    td input[type="date"] { width: auto; }
 
-    /* Date Target Cells — Clean Numbers Only */
-    td.target-cell {
-      font-weight: 700;
-      color: #0f172a;
-      min-width: 58px;
-      background: #ffffff;
-    }
-    td.target-active {
-      background: #dbeafe;
-      color: #1e3a8a;
-      font-weight: 800;
-    }
-    td.target-running {
-      background: #e2e8f0;
-      color: #1e293b;
-      font-weight: 700;
-    }
-    td.holiday-col {
-      background: var(--holiday-bg);
-      color: var(--holiday-text);
-      font-weight: 700;
-    }
-    tr.total-row td {
-      background: #e2e8f0;
-      font-weight: 800;
-      border-top: 2px solid #475569;
-      color: #0f172a;
-    }
+    .hrs-badge { font-weight: 800; color: #1d4ed8; }
+    .sub-zero { color: #047857; font-weight: 700; }
+    .sub-need { background: #fef3c7; color: #b45309; font-weight: 800; }
+    tr.total-row td { background: #e2e8f0; font-weight: 800; border-top: 2px solid #475569; }
 
     @media print {
       .no-print { display: none !important; }
-      .container { padding: 0; }
-      .board-card { border: none; padding: 0; }
-      table.plan-sheet th, table.plan-sheet td { padding: 4px 5px; font-size: 10px; }
+      .card { border: none; padding: 0; }
+      body { background: #fff; }
     }
   </style>
 </head>
 <body>
 
-  <div class="header">
+  <div class="topbar">
     <div>
-      <h1>LINKING LINE-WISE PRODUCTION PLAN</h1>
-      <p>Click-to-Assign Open Lines • Live Balance Pcs Tracking • Same-Day Changeover</p>
+      <h1>SPECIAL OPERATION — HOURS & SUBCONTRACT MP PLANNER</h1>
+      <p>Day-Wise Required Pcs & SMV → Required Hours & Subcontract Manpower Calculation</p>
     </div>
     <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
-      <button type="button" class="btn btn-outline" onclick="loadDemo()">🔄 Reset Demo</button>
-      <button type="button" class="btn btn-outline" onclick="clearAllOrders()">🗑️ Clear All Plans</button>
+      <button type="button" class="btn btn-primary" onclick="addDayRow()">+ Add Date Row</button>
       <button type="button" class="btn btn-success" onclick="exportCSV()">📥 Export Excel (CSV)</button>
-      <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ Print Plan</button>
+      <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ Print</button>
     </div>
   </div>
 
   <div class="container">
-    <!-- Easy Input Section -->
-    <div class="setup-box no-print">
-      <div class="setup-title">
-        <span>STEP 1: ENTER STYLE DETAILS & CLICK AN OPEN LINE BELOW</span>
-        <span style="font-size:11px; font-weight:600; color:#475569;">তথ্য দিয়ে নিচের সবুজ Open Line বক্সে ক্লিক করলেই ডাটা বসে যাবে</span>
-      </div>
-
-      <div class="form-row">
+    <div class="card no-print">
+      <div class="controls-bar">
         <div class="field">
-          <label>Buyer</label>
-          <input type="text" id="inBuyer" value="H&M" placeholder="Buyer Name" oninput="updateLiveBalanceBadge()" />
+          <label>Operation Name</label>
+          <input type="text" id="opName" value="Button Attach" style="width:160px;" />
         </div>
         <div class="field">
-          <label>Style</label>
-          <input type="text" id="inStyle" value="ST-502" placeholder="Style No" oninput="updateLiveBalanceBadge()" />
+          <label>Own Manpower (Available)</label>
+          <input type="number" id="ownMp" value="10" min="0" oninput="calculateAll()" />
         </div>
         <div class="field">
-          <label>Order Qty</label>
-          <input type="number" id="inQty" value="50000" min="1" oninput="updateLiveBalanceBadge()" />
+          <label>Efficiency (%)</label>
+          <input type="number" id="effPct" value="75" min="1" max="100" oninput="calculateAll()" />
         </div>
         <div class="field">
-          <label>SMV</label>
-          <input type="number" id="inSmv" value="8.0" step="0.1" min="0.1" />
+          <label>Working Hours / Day</label>
+          <input type="number" id="shiftHrs" value="10" step="0.5" min="0.5" oninput="calculateAll()" />
         </div>
-        <div class="field">
-          <label>Eff (%)</label>
-          <input type="number" id="inEff" value="75" min="10" max="100" />
-        </div>
-        <div class="field">
-          <label>Ex-Factory</label>
-          <input type="date" id="inExFactory" />
-        </div>
-        <div class="field">
-          <label>LSD</label>
-          <input type="date" id="inLsd" />
-        </div>
-        <div class="field">
-          <label>LCD</label>
-          <input type="date" id="inLcd" />
-        </div>
-      </div>
-
-      <!-- Dedicated Click-to-Assign Open Lines Box -->
-      <div class="open-line-box">
-        <div class="open-box-header">
-          <strong>👉 যে লাইনগুলো Open আছে তা নিচে দেখানো হলো — প্ল্যান বসাতে ওই লাইন সিলেক্ট করুন (ক্লিক করুন):</strong>
-          <span class="balance-pill" id="liveBalanceIndicator">Balance Pcs to Plan: 50,000 pcs</span>
-        </div>
-        <div class="open-cards-grid" id="openLinesGrid"></div>
-      </div>
-
-      <!-- Floor Rules & Line MP Setup -->
-      <div class="global-rules">
-        <div style="display:flex; align-items:center; gap:5px;">
-          <label style="font-weight:700;">Plan Start:</label>
-          <input type="date" id="boardStart" onchange="recalculateBoard()" style="padding:4px 6px; border:1px solid #94a3b8; border-radius:4px; font-weight:600;" />
-        </div>
-        <div style="display:flex; align-items:center; gap:5px;">
-          <label style="font-weight:700;">W.H:</label>
-          <input type="number" id="workHours" value="10" step="0.5" onchange="recalculateBoard()" style="width:52px; padding:4px; border:1px solid #94a3b8; border-radius:4px; font-weight:700; text-align:center;" />
-        </div>
-        <div style="display:flex; align-items:center; gap:5px;">
-          <label style="font-weight:700;">Changeover (Min):</label>
-          <input type="number" id="coLoss" value="30" min="0" onchange="recalculateBoard()" style="width:52px; padding:4px; border:1px solid #94a3b8; border-radius:4px; font-weight:700; text-align:center;" />
-        </div>
-        <div style="display:flex; align-items:center; gap:5px;">
-          <label style="font-weight:700;">Friday Off:</label>
-          <select id="friOff" onchange="recalculateBoard()" style="padding:4px 6px; border:1px solid #94a3b8; border-radius:4px; font-weight:600;">
-            <option value="yes" selected>Yes</option>
-            <option value="no">No</option>
-          </select>
-        </div>
-
-        <div id="lineMpList" style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;"></div>
-        <button type="button" class="btn btn-outline" style="padding:4px 10px; font-size:11px;" onclick="addSingleLine()">+ Add 1 Line</button>
       </div>
     </div>
 
-    <!-- Main Visual Planning Table -->
-    <div class="board-card">
-      <div class="table-container" id="boardContainer"></div>
+    <div class="card" style="padding:12px;">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:140px;">Date</th>
+              <th style="width:140px;">Required Pcs</th>
+              <th style="width:120px;">SMV (Min)</th>
+              <th style="width:130px;">Required Mins</th>
+              <th style="width:130px;">Required Hrs</th>
+              <th style="width:100px;">Own MP</th>
+              <th style="width:130px;">Subcontract MP (Exact)</th>
+              <th style="width:140px;">Subcontract MP (Need)</th>
+              <th class="no-print" style="width:60px;">Del</th>
+            </tr>
+          </thead>
+          <tbody id="rowsBody"></tbody>
+        </table>
+      </div>
     </div>
   </div>
 
   <script>
-    let lines = [];
-    // Each allocation entry represents assigning a style onto a specific line
-    let allocations = [];
-    let dateCols = [];
-    let boardRows = [];
-    let lineStatusList = [];
+    let rowsData = [];
 
-    function formatShortDate(isoStr) {
-      if (!isoStr) return '-';
-      const d = new Date(isoStr + 'T00:00:00');
-      if (isNaN(d)) return isoStr;
-      return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
-    }
-
-    function addDaysISO(baseDate, days) {
-      const d = new Date(baseDate);
-      d.setDate(d.getDate() + days);
+    function addISOdays(base, add) {
+      const d = new Date(base);
+      d.setDate(d.getDate() + add);
       return d.toISOString().split('T')[0];
     }
 
-    function loadDemo() {
+    function initRows() {
       const today = new Date();
-      const startISO = today.toISOString().split('T')[0];
-      document.getElementById('boardStart').value = startISO;
-      document.getElementById('inExFactory').value = addDaysISO(today, 32);
-      document.getElementById('inLsd').value = addDaysISO(today, 28);
-      document.getElementById('inLcd').value = addDaysISO(today, 10);
-
-      document.getElementById('inBuyer').value = 'H&M';
-      document.getElementById('inStyle').value = 'ST-502';
-      document.getElementById('inQty').value = 50000;
-
-      lines = [
-        { id: 1, name: 'Line-01', mp: 25 },
-        { id: 2, name: 'Line-02', mp: 25 }
+      rowsData = [
+        { id: 1, date: addISOdays(today, 0), pcs: 4000, smv: 1.50 },
+        { id: 2, date: addISOdays(today, 1), pcs: 3500, smv: 1.50 },
+        { id: 3, date: addISOdays(today, 2), pcs: 2500, smv: 1.50 },
+        { id: 4, date: addISOdays(today, 3), pcs: 5000, smv: 1.50 }
       ];
-
-      // Pre-booked running style on Line-02 (leaves Line-01 100% Open, and Line-02 Open from Day 15 with Changeover)
-      allocations = [
-        {
-          id: 101,
-          lineId: 2,
-          buyer: 'ZARA',
-          style: 'ST-401',
-          totalOrderQty: 21500,
-          smv: 8.0,
-          eff: 80,
-          exFactory: addDaysISO(today, 18),
-          lsd: addDaysISO(today, 15),
-          lcd: addDaysISO(today, 2),
-          isRunning: true
-        }
-      ];
-
-      recalculateBoard();
+      calculateAll();
     }
 
-    function clearAllOrders() {
-      allocations = [];
-      recalculateBoard();
-    }
-
-    function addSingleLine() {
-      let maxNum = 0;
-      lines.forEach(l => {
-        const match = l.name.match(/(\d+)/);
-        if (match) {
-          const n = parseInt(match[1], 10);
-          if (n > maxNum) maxNum = n;
-        }
-      });
-      const nextNum = maxNum + 1;
-      lines.push({
+    function addDayRow() {
+      const lastDateStr = rowsData.length > 0 ? rowsData[rowsData.length - 1].date : new Date().toISOString().split('T')[0];
+      const nextDate = addISOdays(new Date(lastDateStr + 'T00:00:00'), 1);
+      const lastSmv = rowsData.length > 0 ? rowsData[rowsData.length - 1].smv : 1.50;
+      rowsData.push({
         id: Date.now() + Math.floor(Math.random() * 1000),
-        name: `Line-${String(nextNum).padStart(2, '0')}`,
-        mp: 25
+        date: nextDate,
+        pcs: 3000,
+        smv: lastSmv
       });
-      recalculateBoard();
+      calculateAll();
     }
 
-    function removeLine(idx) {
-      if (lines.length <= 1) return alert('কমপক্ষে ১টি লাইন থাকতে হবে।');
-      const remId = lines[idx].id;
-      lines.splice(idx, 1);
-      allocations = allocations.filter(a => a.lineId !== remId);
-      recalculateBoard();
+    function deleteRow(id) {
+      if (rowsData.length <= 1) return alert('কমপক্ষে ১টি দিনের রো থাকতে হবে।');
+      rowsData = rowsData.filter(r => r.id !== id);
+      calculateAll();
     }
 
-    function updateLineMP(idx, val) {
-      lines[idx].mp = Math.max(1, Number(val) || 1);
-      recalculateBoard();
+    function updateField(id, field, val) {
+      const target = rowsData.find(r => r.id === id);
+      if (!target) return;
+      target[field] = field === 'date' ? val : (Number(val) || 0);
+      calculateAll();
     }
 
-    // Calculate how much balance pcs remains for the currently typed Style
-    function getCurrentStyleBalance() {
-      const style = document.getElementById('inStyle').value.trim();
-      const totalOrderQty = Number(document.getElementById('inQty').value) || 0;
-      if (!style || totalOrderQty <= 0) return 0;
+    function calculateAll() {
+      const ownMp = Math.max(0, Number(document.getElementById('ownMp').value) || 0);
+      const eff = Math.max(1, Number(document.getElementById('effPct').value) || 75) / 100;
+      const shiftHrs = Math.max(0.5, Number(document.getElementById('shiftHrs').value) || 10);
 
-      // Sum already planned pcs for this same style across lines
-      const alreadyPlanned = boardRows
-        .filter(r => r.style.toLowerCase() === style.toLowerCase())
-        .reduce((sum, r) => sum + r.planQty, 0);
+      const ownCapHrs = ownMp * shiftHrs;
+      const tbody = document.getElementById('rowsBody');
+      tbody.innerHTML = '';
 
-      return Math.max(0, totalOrderQty - alreadyPlanned);
-    }
+      let sumPcs = 0;
+      let sumMins = 0;
+      let sumHrs = 0;
+      let maxSubNeed = 0;
 
-    function updateLiveBalanceBadge() {
-      const style = document.getElementById('inStyle').value.trim() || 'Style';
-      const totalOrderQty = Number(document.getElementById('inQty').value) || 0;
-      const balance = getCurrentStyleBalance();
-      const badge = document.getElementById('liveBalanceIndicator');
+      rowsData.forEach(r => {
+        const reqMins = (r.pcs * r.smv) / eff;
+        const reqHrs = reqMins / 60;
+        const shortfallHrs = Math.max(0, reqHrs - ownCapHrs);
+        const subExact = shortfallHrs / shiftHrs;
+        const subNeed = Math.ceil(subExact);
 
-      if (totalOrderQty <= 0) {
-        badge.className = 'balance-pill';
-        badge.innerText = 'Enter Order Qty';
-      } else if (balance === 0) {
-        badge.className = 'balance-pill done';
-        badge.innerText = `✅ ${style}: 0 Balance Pcs (100% Planned!)`;
-      } else {
-        badge.className = 'balance-pill';
-        badge.innerText = `⚠️ ${style} Balance Pcs: ${balance.toLocaleString()} pcs (Click an Open Line)`;
-      }
-    }
+        sumPcs += r.pcs;
+        sumMins += reqMins;
+        sumHrs += reqHrs;
+        if (subNeed > maxSubNeed) maxSubNeed = subNeed;
 
-    // Triggered when user clicks an Open Line card
-    function assignToClickedLine(lineId) {
-      const lineStatus = lineStatusList.find(s => s.lineId === lineId);
-      if (!lineStatus || lineStatus.status === 'full') {
-        return alert('এই লাইনটি বর্তমানে পুরোপুরি বুকড আছে। অন্য Open Line সিলেক্ট করুন।');
-      }
+        const subClass = subNeed > 0 ? 'sub-need' : 'sub-zero';
 
-      const buyer = document.getElementById('inBuyer').value.trim() || '-';
-      const style = document.getElementById('inStyle').value.trim();
-      const totalOrderQty = Number(document.getElementById('inQty').value) || 0;
-      const smv = Number(document.getElementById('inSmv').value) || 8.0;
-      const eff = Number(document.getElementById('inEff').value) || 75;
-      const exFactory = document.getElementById('inExFactory').value;
-      const lsd = document.getElementById('inLsd').value;
-      const lcd = document.getElementById('inLcd').value;
-
-      if (!style) return alert('Style নাম লিখুন।');
-      if (totalOrderQty <= 0) return alert('সঠিক Order Qty দিন।');
-
-      const balance = getCurrentStyleBalance();
-      if (balance <= 0) {
-        return alert(`"${style}" স্টাইলের পুরো ${totalOrderQty.toLocaleString()} পিস ইতিমধ্যে প্ল্যান হয়ে গেছে (Balance 0 pcs)। নতুন স্টাইলের নাম ও কোয়ান্টিটি দিন।`);
-      }
-
-      // Check if this style is already on this same line
-      const existingOnLine = allocations.find(a => a.lineId === lineId && a.style.toLowerCase() === style.toLowerCase());
-      if (existingOnLine) {
-        return alert(`${style} ইতিমধ্যে এই লাইনে বসানো আছে। বাকি Balance Pcs বসাতে অন্য Open Line-এ ক্লিক করুন।`);
-      }
-
-      allocations.push({
-        id: Date.now() + Math.floor(Math.random() * 1000),
-        lineId,
-        buyer,
-        style,
-        totalOrderQty,
-        smv,
-        eff,
-        exFactory,
-        lsd,
-        lcd,
-        isRunning: false
-      });
-
-      recalculateBoard();
-    }
-
-    function removeAllocation(allocId) {
-      allocations = allocations.filter(a => a.id !== allocId);
-      recalculateBoard();
-    }
-
-    function recalculateBoard() {
-      const startStr = document.getElementById('boardStart').value;
-      const baseDate = startStr ? new Date(startStr + 'T00:00:00') : new Date();
-      const wh = Number(document.getElementById('workHours').value) || 10;
-      const coLoss = Number(document.getElementById('coLoss').value) || 0;
-      const friOff = document.getElementById('friOff').value === 'yes';
-
-      const horizonDays = 35;
-      dateCols = [];
-      for (let d = 0; d < horizonDays; d++) {
-        const dt = new Date(baseDate);
-        dt.setDate(baseDate.getDate() + d);
-        const isFri = dt.getDay() === 5;
-        dateCols.push({
-          dateStr: dt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }),
-          isOff: friOff && isFri
-        });
-      }
-
-      // Track free capacity ratio per line per day (1.0 = 100% open)
-      const freeRatio = {};
-      lines.forEach(l => {
-        freeRatio[l.id] = dateCols.map(c => (c.isOff ? 0 : 1.0));
-      });
-
-      // Track cumulative planned pcs per style so multi-line splits know exact remaining balance
-      const stylePlannedSoFar = {};
-      boardRows = [];
-
-      allocations.forEach(alloc => {
-        const lineObj = lines.find(l => l.id === alloc.lineId);
-        if (!lineObj) return;
-
-        const styleKey = alloc.style.toLowerCase();
-        const alreadyDone = stylePlannedSoFar[styleKey] || 0;
-        let remQty = Math.max(0, alloc.totalOrderQty - alreadyDone);
-
-        const effDec = alloc.eff / 100;
-        const dailyPcs = new Array(horizonDays).fill(0);
-        let linePlanTotal = 0;
-
-        for (let d = 0; d < horizonDays && remQty > 0; d++) {
-          if (dateCols[d].isOff) continue;
-
-          const avail = freeRatio[lineObj.id][d];
-          if (avail <= 0.02) continue;
-
-          const isChangeover = avail < 0.99;
-          const totalMins = lineObj.mp * wh * 60;
-          const lossMins = isChangeover ? (lineObj.mp * coLoss) : 0;
-          const usableMins = Math.max(0, (totalMins * avail) - lossMins);
-
-          const maxPcs = Math.floor((usableMins * effDec) / alloc.smv);
-          if (maxPcs <= 0) continue;
-
-          const takePcs = Math.min(remQty, maxPcs);
-          const usedMins = (takePcs * alloc.smv) / effDec + lossMins;
-          const usedRatio = Math.min(avail, usedMins / totalMins);
-
-          freeRatio[lineObj.id][d] = Math.max(0, avail - usedRatio);
-          dailyPcs[d] = takePcs;
-          linePlanTotal += takePcs;
-          remQty -= takePcs;
-        }
-
-        stylePlannedSoFar[styleKey] = alreadyDone + linePlanTotal;
-        const remainingStyleBalance = Math.max(0, alloc.totalOrderQty - stylePlannedSoFar[styleKey]);
-
-        boardRows.push({
-          allocId: alloc.id,
-          lineName: lineObj.name,
-          buyer: alloc.buyer,
-          style: alloc.style,
-          smv: alloc.smv,
-          wh: wh,
-          mp: lineObj.mp,
-          exFactory: formatShortDate(alloc.exFactory),
-          lsd: formatShortDate(alloc.lsd),
-          lcd: formatShortDate(alloc.lcd),
-          planQty: linePlanTotal,
-          balanceQty: remainingStyleBalance,
-          dailyPcs,
-          isRunning: alloc.isRunning
-        });
-      });
-
-      // Evaluate Open Status & Free Capacity for each line
-      const sampleSmv = Number(document.getElementById('inSmv').value) || 8.0;
-      const sampleEff = (Number(document.getElementById('inEff').value) || 75) / 100;
-
-      lineStatusList = lines.map(line => {
-        let firstOpenIdx = -1;
-        let openDays = 0;
-        let totalWorkDays = 0;
-        let estFreePcs = 0;
-
-        for (let d = 0; d < horizonDays; d++) {
-          if (dateCols[d].isOff) continue;
-          totalWorkDays++;
-          const ratio = freeRatio[line.id][d];
-          if (ratio > 0.05) {
-            openDays++;
-            if (firstOpenIdx === -1) firstOpenIdx = d;
-            const freeMins = line.mp * wh * 60 * ratio;
-            estFreePcs += Math.floor((freeMins * sampleEff) / sampleSmv);
-          }
-        }
-
-        if (openDays === totalWorkDays) {
-          return {
-            lineId: line.id,
-            name: line.name,
-            mp: line.mp,
-            status: 'open',
-            badge: '100% OPEN',
-            desc: `Open from ${dateCols[0].dateStr} • Free Cap: ~${estFreePcs.toLocaleString()} pcs`
-          };
-        } else if (firstOpenIdx !== -1) {
-          const isSplit = freeRatio[line.id][firstOpenIdx] < 0.99;
-          return {
-            lineId: line.id,
-            name: line.name,
-            mp: line.mp,
-            status: 'partial',
-            badge: 'OPEN (NEXT)',
-            desc: `Open from ${dateCols[firstOpenIdx].dateStr}${isSplit ? ' (Split)' : ''} • Free: ~${estFreePcs.toLocaleString()} pcs`
-          };
-        } else {
-          return {
-            lineId: line.id,
-            name: line.name,
-            mp: line.mp,
-            status: 'full',
-            badge: 'FULL / BOOKED',
-            desc: 'No free days in current 35-day window'
-          };
-        }
-      });
-
-      renderOpenLineCards();
-      renderLineMpControls();
-      updateLiveBalanceBadge();
-      renderTable();
-    }
-
-    function renderOpenLineCards() {
-      const grid = document.getElementById('openLinesGrid');
-      grid.innerHTML = '';
-
-      lineStatusList.forEach(item => {
-        const div = document.createElement('div');
-        div.className = `clickable-line ${item.status === 'partial' ? 'partial' : (item.status === 'full' ? 'full' : '')}`;
-        div.onclick = () => assignToClickedLine(item.lineId);
-        div.innerHTML = `
-          <div class="cl-top">
-            <span>${item.name} (${item.mp} MP)</span>
-            <span class="cl-tag">${item.badge}</span>
-          </div>
-          <div class="cl-sub">${item.desc}</div>
-        `;
-        grid.appendChild(div);
-      });
-    }
-
-    function renderLineMpControls() {
-      const wrap = document.getElementById('lineMpList');
-      wrap.innerHTML = '';
-      lines.forEach((l, idx) => {
-        wrap.innerHTML += `
-          <div class="mp-edit-chip">
-            <span>${l.name} MP:</span>
-            <input type="number" value="${l.mp}" min="1" onchange="updateLineMP(${idx}, this.value)" />
-            ${lines.length > 1 ? `<button type="button" class="btn-del" onclick="removeLine(${idx})" title="Remove Line">✕</button>` : ''}
-          </div>
+        tbody.innerHTML += `
+          <tr>
+            <td><input type="date" value="${r.date}" onchange="updateField(${r.id}, 'date', this.value)" /></td>
+            <td><input type="number" value="${r.pcs}" min="0" onchange="updateField(${r.id}, 'pcs', this.value)" /></td>
+            <td><input type="number" value="${r.smv}" step="0.01" min="0.01" onchange="updateField(${r.id}, 'smv', this.value)" /></td>
+            <td>${Math.round(reqMins).toLocaleString()}</td>
+            <td class="hrs-badge">${reqHrs.toFixed(2)} Hrs</td>
+            <td>${ownMp}</td>
+            <td>${subExact.toFixed(2)}</td>
+            <td class="${subClass}">${subNeed} জন</td>
+            <td class="no-print"><button type="button" class="btn-del" onclick="deleteRow(${r.id})">✕</button></td>
+          </tr>
         `;
       });
-    }
 
-    function renderTable() {
-      let html = `<table class="plan-sheet"><thead><tr>
-        <th class="meta-th">Line</th>
-        <th class="meta-th">Buyer</th>
-        <th class="meta-th">Style</th>
-        <th class="meta-th">SMV</th>
-        <th class="meta-th">W.H</th>
-        <th class="meta-th">MP</th>
-        <th class="meta-th">Ex-Factory</th>
-        <th class="meta-th">LSD</th>
-        <th class="meta-th">LCD</th>
-        <th class="meta-th">Plan Qty</th>
-        <th class="meta-th">Balance Pcs</th>`;
-
-      dateCols.forEach(c => {
-        html += `<th class="${c.isOff ? 'holiday-col' : ''}">${c.dateStr}</th>`;
-      });
-
-      html += `<th class="meta-th no-print">Action</th></tr></thead><tbody>`;
-
-      if (boardRows.length === 0) {
-        html += `<tr><td colspan="${12 + dateCols.length}" style="padding:20px; color:#64748b;">কোনো প্ল্যান বসানো নেই। উপরে Style তথ্য দিয়ে যেকোনো Open Line-এ ক্লিক করুন।</td></tr>`;
-      } else {
-        boardRows.forEach(row => {
-          const balStyle = row.balanceQty > 0
-            ? 'background:#fef3c7; color:#b45309; font-weight:800;'
-            : 'background:#dcfce7; color:#166534; font-weight:800;';
-
-          html += `<tr>
-            <td class="meta-bold">${row.lineName}</td>
-            <td class="meta-td">${row.buyer}</td>
-            <td class="meta-bold">${row.style}</td>
-            <td class="meta-td">${row.smv.toFixed(2)}</td>
-            <td class="meta-td">${row.wh}</td>
-            <td class="meta-td">${row.mp}</td>
-            <td class="meta-td">${row.exFactory}</td>
-            <td class="meta-td">${row.lsd}</td>
-            <td class="meta-td">${row.lcd}</td>
-            <td class="meta-bold" style="color:#1d4ed8;">${row.planQty.toLocaleString()}</td>
-            <td style="${balStyle}">${row.balanceQty.toLocaleString()}</td>`;
-
-          row.dailyPcs.forEach((pcs, dIdx) => {
-            if (dateCols[dIdx].isOff) {
-              html += `<td class="holiday-col">OFF</td>`;
-            } else if (pcs > 0) {
-              const cls = row.isRunning ? 'target-running' : 'target-active';
-              html += `<td class="target-cell ${cls}">${pcs.toLocaleString()}</td>`;
-            } else {
-              html += `<td class="target-cell"></td>`;
-            }
-          });
-
-          html += `<td class="no-print"><button type="button" class="btn-del" onclick="removeAllocation(${row.allocId})" title="Remove Row">✕</button></td></tr>`;
-        });
-
-        // Total Row at Bottom
-        const grandPlanQty = boardRows.reduce((s, r) => s + r.planQty, 0);
-        html += `<tr class="total-row">
-          <td colspan="9" style="text-align:right; padding-right:12px;">DAILY TOTAL TARGET</td>
-          <td>${grandPlanQty.toLocaleString()}</td>
-          <td>-</td>`;
-
-        dateCols.forEach((c, dIdx) => {
-          if (c.isOff) {
-            html += `<td class="holiday-col">OFF</td>`;
-          } else {
-            const colSum = boardRows.reduce((s, r) => s + r.dailyPcs[dIdx], 0);
-            html += `<td>${colSum > 0 ? colSum.toLocaleString() : ''}</td>`;
-          }
-        });
-        html += `<td class="no-print"></td></tr>`;
-      }
-
-      html += `</tbody></table>`;
-      document.getElementById('boardContainer').innerHTML = html;
+      tbody.innerHTML += `
+        <tr class="total-row">
+          <td>TOTAL / PEAK</td>
+          <td>${sumPcs.toLocaleString()}</td>
+          <td>-</td>
+          <td>${Math.round(sumMins).toLocaleString()}</td>
+          <td class="hrs-badge">${sumHrs.toFixed(2)} Hrs</td>
+          <td>${ownMp}</td>
+          <td>-</td>
+          <td style="color:#b45309;">Peak: ${maxSubNeed} জন</td>
+          <td class="no-print"></td>
+        </tr>
+      `;
     }
 
     function exportCSV() {
-      const headers = ['Line', 'Buyer', 'Style', 'SMV', 'W.H', 'MP', 'Ex-Factory', 'LSD', 'LCD', 'Plan Qty', 'Balance Pcs', ...dateCols.map(c => c.dateStr)];
-      const rows = [headers.join(',')];
+      const op = document.getElementById('opName').value.trim() || 'Special_Op';
+      const ownMp = Number(document.getElementById('ownMp').value) || 0;
+      const eff = (Number(document.getElementById('effPct').value) || 75) / 100;
+      const shiftHrs = Number(document.getElementById('shiftHrs').value) || 10;
+      const ownCapHrs = ownMp * shiftHrs;
 
-      boardRows.forEach(r => {
-        const meta = [r.lineName, r.buyer, r.style, r.smv.toFixed(2), r.wh, r.mp, r.exFactory, r.lsd, r.lcd, r.planQty, r.balanceQty];
-        const targets = r.dailyPcs.map((p, idx) => dateCols[idx].isOff ? 'OFF' : (p > 0 ? p : ''));
-        rows.push([...meta, ...targets].join(','));
+      const lines = ['Date,Required_Pcs,SMV,Required_Mins,Required_Hrs,Own_MP,Subcontract_MP_Exact,Subcontract_MP_Need'];
+      rowsData.forEach(r => {
+        const reqMins = (r.pcs * r.smv) / eff;
+        const reqHrs = reqMins / 60;
+        const shortfall = Math.max(0, reqHrs - ownCapHrs);
+        const subExact = shortfall / shiftHrs;
+        const subNeed = Math.ceil(subExact);
+        lines.push(`${r.date},${r.pcs},${r.smv},${Math.round(reqMins)},${reqHrs.toFixed(2)},${ownMp},${subExact.toFixed(2)},${subNeed}`);
       });
 
-      const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `Linking_Production_Plan.csv`;
+      a.download = `${op}_Subcontract_Plan.csv`;
       a.click();
     }
 
-    loadDemo();
+    initRows();
   </script>
 </body>
 </html>
